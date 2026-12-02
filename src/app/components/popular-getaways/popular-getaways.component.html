@@ -1,0 +1,42 @@
+<section id="destinations" class="getaways" data-purpose="popular-destinations">
+  <header class="getaways-head">
+    <div class="title-row">
+      <span class="rule"></span>
+      <h2>Popular Getaways</h2>
+      <span class="rule"></span>
+    </div>
+    <p>Start your travel journey with our handpicked destinations</p>
+  </header>
+
+  <div class="carousel" (mouseenter)="pause()" (mouseleave)="resume()">
+    <button type="button" class="nav prev" (click)="prev()" aria-label="Previous destinations">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <div class="viewport" #viewport>
+      <div #track class="track" [class.no-transition]="!animate" [style.transform]="'translateX(-' + offset + 'px)'">
+        @for (place of slides; track $index) {
+          <article class="card" [class.is-center]="isCenter($index)" data-purpose="destination-card">
+            <img [src]="place.image" [alt]="place.name" [class.is-cover]="place.cover" />
+            <span class="card-veil" aria-hidden="true"></span>
+            <span class="card-shade"></span>
+            <span class="card-meta">
+              <span class="card-name">{{ place.name }}</span>
+              <span class="card-go" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8.5 5.5 16 12 8.5 18.5"></path></svg>
+              </span>
+            </span>
+          </article>
+        }
+      </div>
+    </div>
+
+    <button type="button" class="nav next" (click)="next()" aria-label="Next destinations">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+</section>

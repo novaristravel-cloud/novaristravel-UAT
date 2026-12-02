@@ -1,0 +1,340 @@
+<section class="hero" [class.is-embedded]="embedded" [attr.id]="embedded ? null : 'plan'">
+  @if (!embedded) {
+  <div class="hero-media" aria-hidden="true">
+    <img [src]="heroMedia().image" alt="" class="hero-image" />
+    <div class="hero-shade"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span>Plan</span>
+        <span class="eyebrow-gem" aria-hidden="true"></span>
+        <span>Explore</span>
+        <span class="eyebrow-gem" aria-hidden="true"></span>
+        <span>Travel</span>
+      </p>
+      <h1>
+        <span class="line-serif">Discover the World with</span>
+        <span class="line-script">
+          Novaris Travel
+          <img src="/assets/plane.png" alt="" class="plane" />
+        </span>
+      </h1>
+      <p class="sub">Curated Holiday Experiences for Every Traveller</p>
+    </div>
+
+    <ul class="services">
+      @for (item of services; track item.label) {
+        <li>
+          <span class="service-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              @switch (item.icon) {
+                @case ('flight') {
+                  <path fill="currentColor" d="M5.2 8A3 3 0 0 1 8.2 5h15.6A3 3 0 0 1 26.8 8v16a3 3 0 0 1-3 3H8.2a3 3 0 0 1-3-3V8z"/>
+                  <path fill="#3a160e" transform="translate(16.2 17.4) rotate(32) scale(0.86) translate(-12 -12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                }
+                @case ('hotel') {
+                  <path fill="currentColor" d="M5.2 11.2h5.2V19H5.2zM23.4 13.4H27V19h-3.6zM5.2 16.6h21.6V20H5.2z"/>
+                  <path fill="#3a160e" d="M11.2 12.4h6.4c.8 0 1.5.7 1.5 1.5v2.2H9.7v-2.2c0-.8.7-1.5 1.5-1.5z"/>
+                  <path fill="currentColor" d="M10 15.8h13.4v2.4H10z"/>
+                  <path fill="#3a160e" d="M7.2 20h2.2v2.6H7.2zm15.4 0h2.2v2.6h-2.2z"/>
+                }
+                @case ('holiday') {
+                  <path fill="currentColor" d="M4.4 16.4C5 9.2 9.6 5.2 16 5.2s11 4 11.6 11.2H4.4z"/>
+                  <path fill="none" stroke="#3a160e" stroke-width="1.4" stroke-linecap="round" d="M16 6.6v9.4M8.4 11.4 16 16M23.6 11.4 16 16"/>
+                  <path fill="#3a160e" d="M15 16.2h2v8.2c0 1.4-2 1.4-2 0v-8.2z"/>
+                  <path fill="currentColor" d="M7.2 26.2c2.4-.9 4.8-.8 7.2.2 2.2.8 4.6.8 6.8 0 2-.8 4.2-.9 6.4 0v1.5H7.2z"/>
+                }
+                @case ('visa') {
+                  <path fill="currentColor" d="M7.6 5.4h11.4c.7 0 1.4.3 1.9.8l4.3 4.3c.5.5.8 1.2.8 1.9v13.2a2.4 2.4 0 0 1-2.4 2.4H7.6a2.4 2.4 0 0 1-2.4-2.4V7.8a2.4 2.4 0 0 1 2.4-2.4z"/>
+                  <path fill="#3a160e" d="M19.4 5.4 26 12h-4.4a2.2 2.2 0 0 1-2.2-2.2V5.4z"/>
+                  <circle cx="15.2" cy="18.2" r="4.6" fill="#3a160e"/>
+                  <path fill="currentColor" d="M15.2 15.1l.85 1.75 1.95.25-1.42 1.35.36 1.9-1.74-.95-1.74.95.36-1.9-1.42-1.35 1.95-.25z"/>
+                }
+                @case ('honeymoon') {
+                  <path fill="#e0b44a" d="M12.2 20.6S5.6 16.4 5.6 11.8c0-2.5 1.8-4.2 3.8-4.2 1.2 0 2.1.6 2.8 1.6.7-1 1.6-1.6 2.8-1.6 2 0 3.8 1.7 3.8 4.2 0 4.6-6.6 8.8-6.6 8.8z"/>
+                  <path fill="currentColor" d="M19.6 23.2s-6.2-4-6.2-8.2c0-2.3 1.6-4 3.5-4 1.2 0 2 .6 2.7 1.5.6-.9 1.5-1.5 2.7-1.5 1.9 0 3.5 1.7 3.5 4 0 4.2-6.2 8.2-6.2 8.2z"/>
+                }
+                @case ('corporate') {
+                  <path fill="currentColor" fill-rule="evenodd" d="M7.2 11.2h4V8.6a1.5 1.5 0 0 1 1.5-1.5h6.6a1.5 1.5 0 0 1 1.5 1.5v2.6h4A2.6 2.6 0 0 1 27.4 13.8v9.4a2.6 2.6 0 0 1-2.6 2.6H7.2a2.6 2.6 0 0 1-2.6-2.6v-9.4a2.6 2.6 0 0 1 2.6-2.6zm5.6 0h6.4V8.8h-6.4v2.4z"/>
+                  <path fill="#3a160e" d="M4.6 16.2h22.8v2.2H4.6z"/>
+                  <path fill="currentColor" d="M14.2 15.5h3.6v3.6h-3.6z"/>
+                }
+              }
+            </svg>
+          </span>
+          <span class="service-label">{{ item.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+  }
+
+  <form class="search-wrap" [class.is-inline]="embedded" [class.is-open]="openMenu() || calendarOpen()" [attr.id]="embedded ? null : 'search'" [formGroup]="searchForm" (ngSubmit)="onSearch()">
+    <div class="search-card" data-purpose="search-widget">
+      <div class="plan-tabs" role="tablist" aria-label="Package type">
+          <button
+            type="button"
+            class="plan-tab"
+            role="tab"
+            [class.is-active]="searchForm.controls.packageType.value === 'Domestic'"
+            [attr.aria-selected]="searchForm.controls.packageType.value === 'Domestic'"
+            (click)="setPackageType('Domestic')"
+          >
+            @if (searchForm.controls.packageType.value === 'Domestic') {
+              <span class="plan-dot" aria-hidden="true"></span>
+            }
+            Domestic
+          </button>
+          <button
+            type="button"
+            class="plan-tab"
+            role="tab"
+            [class.is-active]="searchForm.controls.packageType.value === 'International'"
+            [attr.aria-selected]="searchForm.controls.packageType.value === 'International'"
+            (click)="setPackageType('International')"
+          >
+            @if (searchForm.controls.packageType.value === 'International') {
+              <span class="plan-dot" aria-hidden="true"></span>
+            }
+            International
+          </button>
+        </div>
+      <div class="search-field menu-field">
+        <button type="button" class="menu-trigger" (click)="toggleMenu($event, 'destination')" [attr.aria-expanded]="openMenu() === 'destination'" aria-haspopup="listbox">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21c-4.418-5.5-7-9.5-7-13a7 7 0 1 1 14 0c0 3.5-2.582 7.5-7 13z"></path>
+            <circle cx="12" cy="8" r="2.5"></circle>
+          </svg>
+          <span class="field-copy">
+            <span class="field-label">Where do you want to go?</span>
+            <span class="menu-value">{{ searchForm.controls.destination.value || destinationHint }}</span>
+          </span>
+          <svg class="menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </button>
+        @if (openMenu() === 'destination') {
+          <div class="menu-panel" (click)="$event.stopPropagation()">
+            <label class="menu-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input
+                type="text"
+                [value]="destinationQuery()"
+                (input)="onDestinationQuery($any($event.target).value)"
+                (keydown)="onDestinationSearchKey($event)"
+                placeholder="Search destination"
+                aria-label="Search destination"
+                autofocus
+              />
+            </label>
+            <ul class="menu-options" role="listbox" aria-label="Destinations">
+              @for (place of filteredDestinations; track place) {
+                <li>
+                  <button type="button" role="option" [attr.aria-selected]="searchForm.controls.destination.value === place" [class.is-selected]="searchForm.controls.destination.value === place" (click)="chooseDestination($event, place)">
+                    <span class="option-icon" aria-hidden="true">
+                      @switch (destinationIcons[place]) {
+                        @case ('boat') {
+                          <svg viewBox="0 0 24 24"><path fill="#3db7d6" d="M2 17.2c2.2 1.1 4.2.2 6.4-.3 2.2-.6 4.2-.4 6.4.1 2 .5 4.2.8 6.8-.2v3.4H2z"></path><path fill="#c9851f" d="M4.2 14.2c2.4 1.5 4.8 2.1 7.8 2.1s5.4-.6 7.8-2.1l-.6 2.2c-2.1 1-4.4 1.4-7.2 1.4s-5.1-.4-7.2-1.4z"></path><path fill="#fff7ea" d="M8.4 9.2h7.2v5H8.4z"></path><path fill="#6a1a28" d="M7.4 7.8h9.2l-.7 1.6H8.1z"></path><path fill="#3db7d6" d="M10.6 10.6h2.8v1.8h-2.8z"></path></svg>
+                        }
+                        @case ('mountain') {
+                          <svg viewBox="0 0 24 24"><path fill="#5b84a8" d="M1.6 19.2 9 6.8l3.4 5 2.2-3.4L22.4 19.2z"></path><path fill="#f4f8fc" d="M9 6.8 11.4 11.2H6.8z"></path><path fill="#3f8f5a" d="M1.6 18.2h20.8V21H1.6z"></path></svg>
+                        }
+                        @case ('beach') {
+                          <svg viewBox="0 0 24 24"><circle cx="16.6" cy="6.4" r="2.7" fill="#f0b429"></circle><path fill="#f3d7a1" d="M2 14.8h20v1.8H2z"></path><path fill="#1aa3c7" d="M2 16.6c1.7-1.5 3.4-1.5 5.1 0s3.4 1.5 5.1 0 3.4-1.5 5.1 0 3.2-1.4 4.7 0V21H2z"></path></svg>
+                        }
+                        @case ('island') {
+                          <svg viewBox="0 0 24 24"><path fill="#1aa6c9" d="M1.6 17.4c2.4-1.2 4.6-1.1 6.8.1s4.6 1.2 6.8 0 4.4-1.2 6.8-.2v4.2H1.6z"></path><path fill="#e7c27a" d="M3.2 16.2c2.6-.9 5.2-.8 8.2.2 2.6.8 5.2.8 8.4-.2v1.5H3.2z"></path><path fill="#8a5a2b" d="M11.2 11.4h1.6v5.2h-1.6z"></path><path fill="#2f9e57" d="M12 11.6C9.4 9.2 6.8 8.6 5 9.2c2 .2 3.6 1.2 4.6 2.6-1.8-.5-3.8 0-5.2 1.2 1.6.2 2.8 1 3.6 2.2.2-1.6.8-2.8 1.8-3.8 1 1.4 2.4 2.2 4.2 2.2-.9-1.2-1.1-2.6-.6-3.8 1.4.6 2.8.5 4-.4-1.1-1-2.4-1.5-4-1.4z"></path></svg>
+                        }
+                        @case ('peak') {
+                          <svg viewBox="0 0 24 24"><path fill="#4d7ea3" d="M12 2.4 21.4 20H2.6z"></path><path fill="#f7fbff" d="M12 2.4 15.6 10.2H8.4z"></path><path fill="#3f8f5a" d="M2.2 18.6h19.6V21H2.2z"></path></svg>
+                        }
+                        @case ('palace') {
+                          <svg viewBox="0 0 24 24"><path fill="#e7b08a" d="M4 11.2h16V20H4z"></path><path fill="#d4a017" d="M5.6 11.2c0-2.2 1.3-3.6 2.6-3.6s2.6 1.4 2.6 3.6H5.6zm8.2 0c0-2.2 1.3-3.6 2.6-3.6s2.6 1.4 2.6 3.6h-5.2z"></path><circle cx="8.2" cy="6.6" r="1.15" fill="#f0d078"></circle><circle cx="16.4" cy="6.6" r="1.15" fill="#f0d078"></circle><path fill="#6a1a28" d="M10.3 15.2h3.4V20h-3.4z"></path></svg>
+                        }
+                        @case ('leaf') {
+                          <svg viewBox="0 0 24 24"><path fill="#34a853" d="M12 3.2C7.2 7.6 5.2 12.6 6.4 18.8 12.2 16.4 17.6 12.2 20.6 5.2 16.4 3.8 14.2 3 12 3.2z"></path><path fill="#166534" d="M8.2 16.6c2.2-2.2 4.6-4 8.2-5.6-.2.8-.1 1.4.1 1.8-3.2 1.4-5.4 3.2-7.2 5.2z"></path></svg>
+                        }
+                        @case ('tower') {
+                          <svg viewBox="0 0 24 24"><path fill="#d7dde6" d="M10.2 6.2h3.6L15.4 20H8.6z"></path><path fill="#c9a227" d="M12 1.6 14.8 6.2H9.2z"></path><path fill="#8aa0b8" d="M6.8 19.4h10.4V21.4H6.8z"></path><path fill="#5b7c99" d="M11.2 9.2h1.6v2.2h-1.6zm0 3.4h1.6V15h-1.6z"></path></svg>
+                        }
+                        @case ('city') {
+                          <svg viewBox="0 0 24 24"><path fill="#5b7c99" d="M3 10.2h5.2V21H3z"></path><path fill="#2f6fad" d="M9.2 4.6h6.4V21H9.2z"></path><path fill="#7eb6d9" d="M16.4 9h4.6V21h-4.6z"></path><path fill="#f6dd9d" d="M10.4 6.8h1.3v1.3h-1.3zm2.4 0h1.3v1.3h-1.3zM10.4 9.6h1.3v1.3h-1.3zm2.4 0h1.3v1.3h-1.3zM10.4 12.4h1.3v1.3h-1.3zm2.4 0h1.3v1.3h-1.3z"></path></svg>
+                        }
+                        @case ('temple') {
+                          <svg viewBox="0 0 24 24"><path fill="#f0d078" d="M12 2.2 14.4 5.6H9.6z"></path><path fill="#e8b84a" d="M7.4 6.2h9.2L12 4.4z"></path><path fill="#c9851f" d="M5.4 7.6h13.2v2H5.4z"></path><path fill="#f0d078" d="M7.6 10.2h8.8V20H7.6z"></path><path fill="#6a1a28" d="M10.4 15.2h3.2V20h-3.2z"></path></svg>
+                        }
+                        @case ('lantern') {
+                          <svg viewBox="0 0 24 24"><path fill="#f2c14e" d="M10.6 2.4h2.8v2h-2.8z"></path><path fill="#f6dd9d" d="M8.6 4.8h6.8v1.4H8.6z"></path><path fill="#e23b3b" d="M8 7.2h8c.3 2.2-.2 4.2-1.2 6l-.6 2.6H9.8l-.6-2.6c-1-1.8-1.5-3.8-1.2-6z"></path><path fill="#f2c14e" d="M10 16.6h4v1.3h-4zM11.1 18.2h1.8V21h-1.8z"></path></svg>
+                        }
+                        @case ('flower') {
+                          <svg viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="2.35" fill="#f48fb1"></circle><circle cx="17.2" cy="9.2" r="2.35" fill="#ec407a"></circle><circle cx="15.2" cy="14.8" r="2.35" fill="#f48fb1"></circle><circle cx="8.8" cy="14.8" r="2.35" fill="#ec407a"></circle><circle cx="6.8" cy="9.2" r="2.35" fill="#f48fb1"></circle><circle cx="12" cy="10.4" r="2.15" fill="#f6dd9d"></circle></svg>
+                        }
+                        @case ('tea') {
+                          <svg viewBox="0 0 24 24"><path fill="#2f9e57" d="M4.8 7.2h10.6v5.6a3.8 3.8 0 0 1-3.8 3.8H8.6a3.8 3.8 0 0 1-3.8-3.8V7.2z"></path><path fill="#166534" d="M15.4 9h1.8a2.2 2.2 0 0 1 0 4.4h-1.8z"></path><path fill="#d8f3dc" d="M6.6 7.2h7.2v1.5H6.6z"></path><path fill="#c9851f" d="M6.2 18.6h9.6V20.4H6.2z"></path></svg>
+                        }
+                        @case ('palm') {
+                          <svg viewBox="0 0 24 24"><path fill="#1aa6c9" d="M2 17.6c2.4-1.1 4.8-1 7.2.1s4.8 1.1 7.2 0 4.2-1.1 5.6-.1V21H2z"></path><path fill="#c9851f" d="M11.2 11.2h1.6V18h-1.6z"></path><path fill="#2f9e57" d="M12 11.4C9.2 8.8 6.4 8.2 4.6 8.8c2.2.2 4 1.4 5.2 3 .4-2.6-.2-4.6-1.6-6.2 1.8 1 3 2.6 3.4 4.8.4-2.2 1.6-3.8 3.4-4.8-1.4 1.6-2 3.6-1.6 6.2 1.2-1.6 3-2.8 5.2-3-1.8-.6-4.6 0-7.4 2.6z"></path></svg>
+                        }
+                        @case ('villa') {
+                          <svg viewBox="0 0 24 24"><path fill="#2ec4d6" d="M2 14.6h20V21H2z"></path><path fill="#e7b08a" d="M5.6 10.2 12 5.4l6.4 4.8H5.6z"></path><path fill="#fff7ea" d="M7.2 10.6h9.6v4.2H7.2z"></path><path fill="#c9851f" d="M8.4 14.8h1.3V19H8.4zm5.9 0h1.3V19h-1.3z"></path></svg>
+                        }
+                        @case ('peaks') {
+                          <svg viewBox="0 0 24 24"><path fill="#5b84a8" d="M1.2 19.4 8 8.2l3.6 5.2 1.6-2.4 4.4 8.4z"></path><path fill="#7fa3c4" d="M12.2 19.4 16.6 12l6.2 7.4z"></path><path fill="#f7fbff" d="M8 8.2 10.2 12.4H5.8zm8.6 3.8 1.5 2.6h-3z"></path><path fill="#3f8f5a" d="M1.2 18.4h21.6V21H1.2z"></path></svg>
+                        }
+                      }
+                    </span>
+                    <span>{{ place }}</span>
+                    @if (searchForm.controls.destination.value === place) {
+                      <svg class="menu-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                        <path d="M5 12l5 5L20 7"></path>
+                      </svg>
+                    }
+                  </button>
+                </li>
+              } @empty {
+                <li class="menu-empty">No destinations match</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+
+      <div class="search-field dates-field">
+        <button type="button" class="dates-trigger" (click)="toggleCalendar($event)" [attr.aria-expanded]="calendarOpen()">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect height="18" rx="2" width="18" x="3" y="4"></rect>
+            <path d="M16 2v4M8 2v4M3 10h18"></path>
+          </svg>
+          <span class="field-copy">
+            <span class="field-label">Travel Dates</span>
+            <span class="date-line">{{ formatDate(searchForm.controls.dateFrom.value) }} – {{ formatDate(searchForm.controls.dateTo.value) }}</span>
+          </span>
+        </button>
+        @if (calendarOpen()) {
+          <div class="calendar" (click)="$event.stopPropagation()">
+            <div class="calendar-head">
+              <button type="button" (click)="shiftMonth($event, -1)" aria-label="Previous month">‹</button>
+              <span>{{ monthLabel }}</span>
+              <button type="button" (click)="shiftMonth($event, 1)" aria-label="Next month">›</button>
+            </div>
+            <div class="calendar-week">
+              @for (day of weekDays; track day) {
+                <span>{{ day }}</span>
+              }
+            </div>
+            <div class="calendar-grid">
+              @for (cell of calendarCells; track cell.iso) {
+                <button
+                  type="button"
+                  [class]="'day ' + (cell.inMonth ? '' : 'out ') + rangeClass(cell.iso)"
+                  (click)="selectCalendarDate($event, cell.iso)"
+                >
+                  {{ cell.day }}
+                </button>
+              }
+            </div>
+            <p class="calendar-hint">Select a start date, then an end date.</p>
+          </div>
+        }
+      </div>
+
+      <div class="search-field menu-field">
+        <button type="button" class="menu-trigger" (click)="toggleMenu($event, 'travellers')" [attr.aria-expanded]="openMenu() === 'travellers'" aria-haspopup="listbox">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+          </svg>
+          <span class="field-copy">
+            <span class="field-label">Travellers</span>
+            <span class="menu-value">{{ travellerDisplay }}</span>
+          </span>
+          <svg class="menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </button>
+        @if (openMenu() === 'travellers') {
+          <div class="menu-panel is-travellers" (click)="$event.stopPropagation()">
+            <label class="menu-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input
+                type="text"
+                [value]="travellerQuery()"
+                (input)="onTravellerQuery($any($event.target).value)"
+                (keydown)="onTravellerSearchKey($event)"
+                placeholder="Search travellers"
+                aria-label="Search travellers"
+                autofocus
+              />
+            </label>
+            <ul class="menu-options" role="listbox" aria-label="Travellers">
+              @for (option of filteredTravellers; track option.label) {
+                <li>
+                  <button type="button" role="option" [attr.aria-selected]="searchForm.controls.travellers.value === option.label" [class.is-selected]="searchForm.controls.travellers.value === option.label" (click)="chooseTravellers($event, option.label)">
+                    <span class="option-icon" aria-hidden="true">
+                      @switch (option.icon) {
+                        @case ('solo') {
+                          <svg viewBox="0 0 24 24"><circle cx="11" cy="6.4" r="3.3" fill="#f3c7a5"></circle><path fill="#3a2418" d="M8 4.8c.4-1.6 1.6-2.6 3-2.6s2.6 1 3 2.6c-.8-.5-1.8-.8-3-.8s-2.2.3-3 .8z"></path><path fill="#2563eb" d="M5.2 20.2c.7-4.2 2.8-6.2 5.8-6.2s5.1 2 5.8 6.2H5.2z"></path><path fill="#e23b3b" d="M16.2 11.6h3.2c.3 0 .6.3.6.6v5c0 .3-.3.6-.6.6h-3.2v-6.2z"></path></svg>
+                        }
+                        @case ('couple') {
+                          <svg viewBox="0 0 24 24"><circle cx="7.6" cy="6.2" r="2.9" fill="#f3c7a5"></circle><circle cx="16.2" cy="7" r="2.6" fill="#f3c7a5"></circle><path fill="#3a2418" d="M5.2 4.8c.3-1.3 1.2-2.2 2.4-2.2s2.1.9 2.4 2.2c-.6-.4-1.4-.6-2.4-.6s-1.8.2-2.4.6zm8.2.8c.3-1.2 1.1-2 2.2-2s1.9.8 2.2 2c-.6-.4-1.3-.5-2.2-.5s-1.6.1-2.2.5z"></path><path fill="#2563eb" d="M2.6 20.2c.6-3.8 2.2-5.4 4.8-5.4 1.6 0 3 .8 3.6 2v3.4H2.6z"></path><path fill="#e11d48" d="M11.4 20.2c.5-3.2 2-4.6 4.2-4.8 2 .2 3.4 1.6 4 4.8h-8.2z"></path></svg>
+                        }
+                        @case ('family') {
+                          <svg viewBox="0 0 24 24"><circle cx="5.6" cy="7.2" r="2.5" fill="#f3c7a5"></circle><circle cx="18.4" cy="7.4" r="2.4" fill="#f3c7a5"></circle><circle cx="12" cy="10.2" r="2.05" fill="#f3c7a5"></circle><path fill="#1d4ed8" d="M2 20.2c.4-3.2 1.6-4.6 3.6-4.6 1.4 0 2.4.7 3 1.8v2.8H2z"></path><path fill="#db2777" d="M15.4 20.2c.4-3 1.6-4.4 3.4-4.6 1.6.2 2.6 1.4 3.2 4.6h-6.6z"></path><path fill="#f59e0b" d="M8.6 20.2c.3-2.4 1.4-3.6 3.4-3.6s3.1 1.2 3.4 3.6H8.6z"></path></svg>
+                        }
+                        @case ('friends') {
+                          <svg viewBox="0 0 24 24"><circle cx="5.2" cy="6.8" r="2.45" fill="#f3c7a5"></circle><circle cx="12" cy="6.2" r="2.55" fill="#f3c7a5"></circle><circle cx="18.8" cy="6.8" r="2.45" fill="#f3c7a5"></circle><path fill="#0ea5e9" d="M1.6 20.2c.5-3.2 1.8-4.6 3.6-4.6 1.2 0 2.2.6 2.8 1.6v3H1.6z"></path><path fill="#22c55e" d="M8 20.2c.4-3.4 1.8-5 4-5s3.6 1.6 4 5H8z"></path><path fill="#f97316" d="M16 20.2c.6-1 1.6-1.6 2.8-1.6 1.8 0 3.1 1.4 3.6 4.6H16z"></path></svg>
+                        }
+                        @case ('corporate') {
+                          <svg viewBox="0 0 24 24"><circle cx="10.4" cy="6" r="3.1" fill="#f3c7a5"></circle><path fill="#1e3a5f" d="M4.2 20.2c.7-4.2 2.6-6.2 6.2-6.2s5.5 2 6.2 6.2H4.2z"></path><path fill="#f6dd9d" d="M9.2 11.6h2.4l-.5 3.6H9.7z"></path><path fill="#c9851f" d="M15.2 13.2h4.2v4.8h-4.2z"></path><path fill="#1e3a5f" d="M16.2 12.2h2.2v1.3h-2.2z"></path></svg>
+                        }
+                      }
+                    </span>
+                    <span>{{ option.label }}</span>
+                    @if (searchForm.controls.travellers.value === option.label) {
+                      <svg class="menu-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                        <path d="M5 12l5 5L20 7"></path>
+                      </svg>
+                    }
+                  </button>
+                </li>
+              } @empty {
+                <li class="menu-empty">No travellers match</li>
+              }
+            </ul>
+            @if (asksCount) {
+              <div class="count-box">
+                <span>{{ countLabel }}</span>
+                <span class="stepper">
+                  <button type="button" (click)="changeParty($event, -1)" aria-label="Decrease">−</button>
+                  <span>{{ partyCount() }}</span>
+                  <button type="button" (click)="changeParty($event, 1)" aria-label="Increase">+</button>
+                </span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="search-action">
+        <button type="submit" class="search-btn">
+          <span>Search Packages</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    @if (searchMessage()) {
+      <p class="search-feedback" role="status">{{ searchMessage() }}</p>
+    }
+  </form>
+</section>

@@ -1,0 +1,148 @@
+<section class="catalog">
+  <div class="filters">
+    <button type="button" class="filters-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 6h16M4 12h10M4 18h16"></path>
+        <circle cx="8" cy="12" r="2"></circle>
+      </svg>
+      Filters
+    </button>
+
+    <div class="trip-types">
+      <span class="trip-label">Trip Type:</span>
+      @for (type of tripTypes; track type.id) {
+        <button type="button" class="pill" [class.is-active]="trip() === type.id" (click)="trip.set(type.id)">
+          {{ type.label }}
+        </button>
+      }
+    </div>
+
+    <label class="sort">
+      Sort By:
+      <select [value]="sort()" (change)="sort.set($any($event.target).value)">
+        <option value="recommended">Recommended</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="duration">Duration: Longest</option>
+      </select>
+    </label>
+  </div>
+
+  @if (visible().length === 0) {
+    <p class="empty">No packages match this trip type.</p>
+  } @else if (internationalGrid()) {
+    <div class="cards cards-four">
+      @for (item of visible(); track item.id) {
+        <ng-container *ngTemplateOutlet="card; context: { $implicit: item }" />
+      }
+    </div>
+  } @else {
+    <div class="cards cards-four">
+      @for (item of primary(); track item.id) {
+        <ng-container *ngTemplateOutlet="card; context: { $implicit: item }" />
+      }
+    </div>
+    @if (secondary().length) {
+      <div class="cards cards-three">
+        @for (item of secondary(); track item.id) {
+          <ng-container *ngTemplateOutlet="card; context: { $implicit: item }" />
+        }
+      </div>
+    }
+  }
+</section>
+
+<ng-template #card let-item>
+  <article class="card">
+    <div class="photo">
+      <img [src]="item.image" [alt]="item.alt" />
+      <span class="badge" [attr.data-tone]="item.badgeTone">{{ item.badge }}</span>
+      <button
+        type="button"
+        class="wish"
+        [class.is-saved]="isSaved(item.id)"
+        [attr.aria-pressed]="isSaved(item.id)"
+        aria-label="Save to Wishlist"
+        (click)="toggleSave(item.id)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="body">
+      <div>
+        <h3>{{ item.title }}</h3>
+        <p class="places">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21c-4.418-5.5-7-9.5-7-13a7 7 0 1 1 14 0c0 3.5-2.582 7.5-7 13z"></path>
+          </svg>
+          {{ item.places }}
+        </p>
+        <div class="meta">
+          <span class="duration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect height="18" rx="2" width="18" x="3" y="4"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+            {{ duration(item) }}
+          </span>
+          <span class="price">
+            <span class="was"><s>{{ price(originalPrice(item.price)) }}</s> <em>{{ discount(item.price) }}% OFF</em></span>
+            <span class="from">From</span>
+            {{ price(item.price) }}
+          </span>
+        </div>
+        <div class="party">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+            </svg>
+            2 Adults
+          </span>
+          <span class="per">per person</span>
+        </div>
+        <ul class="inclusions">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path>
+            </svg>
+            {{ item.hotel }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+              <path d="M6 1v3M10 1v3M14 1v3"></path>
+            </svg>
+            {{ item.meals }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect height="8" rx="2" width="18" x="3" y="11"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            {{ item.transfer }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10.6 3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            Sightseeing
+          </li>
+        </ul>
+      </div>
+      <div class="actions">
+        <a class="details" [routerLink]="['/packages', item.id]">View Details &gt;</a>
+        <button type="button" class="enquire" (click)="enquire(item)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.4-1.1-.6-2.3-.6-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"></path>
+          </svg>
+          Enquire Now
+        </button>
+      </div>
+    </div>
+  </article>
+</ng-template>
