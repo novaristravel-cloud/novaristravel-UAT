@@ -1,0 +1,48 @@
+<section class="why" id="why-novaris" aria-labelledby="why-novaris-title">
+  <div class="stage">
+    <div class="mosaic" aria-hidden="true">
+      <figure class="shot shot-tall">
+        <img src="/assets/dest-kerala.jpg" alt="" />
+        <figcaption>Journeys composed, not assembled</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/dest-kashmir.jpg" alt="" />
+      </figure>
+      <figure class="shot">
+        <img src="/assets/dest-maldives.jpg" alt="" />
+      </figure>
+    </div>
+
+    <div class="copy">
+      <div class="title-lockup">
+        <span class="rule" aria-hidden="true"></span>
+        <p class="eyebrow">The art of travel</p>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <h2 id="why-novaris-title">
+        <span class="why-word">Why</span>
+        <span class="name">Novaris</span>
+      </h2>
+      <p class="lead">Journeys planned the way a trusted host would: slowly, specifically, and with someone you can reach.</p>
+
+      <ol>
+        @for (reason of reasons; track reason.number) {
+          <li>
+            <span class="number">{{ reason.number }}</span>
+            <div>
+              <h3>{{ reason.title }}</h3>
+              <p>{{ reason.text }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+
+      <a class="plan" routerLink="/contact" fragment="enquiry-form">
+        Plan a journey
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

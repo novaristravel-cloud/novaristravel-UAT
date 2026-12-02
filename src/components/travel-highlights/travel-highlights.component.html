@@ -1,0 +1,20 @@
+<section class="highlights" aria-label="Why travel with Novaris">
+  <ul>
+    @for (item of items; track item.title) {
+      <li>
+        <span class="icon">
+          @switch (item.icon) {
+            @case ('tag') { <svg lucideTag [size]="22"></svg> }
+            @case ('phone') { <svg lucidePhone [size]="22"></svg> }
+            @case ('shield') { <svg lucideShieldCheck [size]="22"></svg> }
+            @case ('value') { <svg lucideCircleDollarSign [size]="22"></svg> }
+          }
+        </span>
+        <span class="copy">
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.text }}</p>
+        </span>
+      </li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,106 @@
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { LucideArrowRight, LucideChevronDown, LucideMenu, LucideX } from '@lucide/angular';
+
+@Component({
+  selector: 'app-header',
+  standalone: true,
+  imports: [LucideMenu, LucideX, LucideArrowRight, LucideChevronDown, RouterLink],
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.scss',
+})
+export class HeaderComponent {
+  private readonly router = inject(Router);
+
+  readonly menuOpen = signal(false);
+  readonly destinationsOpen = signal(false);
+  private destinationTimer: ReturnType<typeof setTimeout> | null = null;
+
+  readonly links = [
+    { label: 'Home', commands: ['/'], exact: true },
+    { label: 'Destinations', commands: ['/'], fragment: 'destinations', dropdown: true },
+    { label: 'Packages', commands: ['/packages'], exact: true },
+    { label: 'About Us', commands: ['/about'], exact: true },
+    { label: 'Contact', commands: ['/contact'], exact: true },
+  ];
+
+  readonly destinationGroups = [
+    {
+      title: 'Domestic',
+      items: [
+        { label: 'Kerala', id: 'kerala' },
+        { label: 'Kashmir', id: 'kashmir' },
+        { label: 'Goa', id: 'goa' },
+        { label: 'Andaman', id: 'andaman' },
+        { label: 'Himachal Pradesh', id: 'himachal' },
+        { label: 'Rajasthan', id: 'rajasthan' },
+        { label: 'Ooty & Coorg', id: 'ooty' },
+      ],
+    },
+    {
+      title: 'International',
+      items: [
+        { label: 'Dubai', id: 'dubai' },
+        { label: 'Thailand', id: 'thailand' },
+        { label: 'Singapore & Malaysia', id: 'singapore' },
+        { label: 'Bali', id: 'bali' },
+        { label: 'Vietnam', id: 'vietnam' },
+        { label: 'Maldives', id: 'maldives' },
+        { label: 'Mauritius', id: 'mauritius' },
+        { label: 'Azerbaijan & Georgia', id: 'azerbaijan' },
+        { label: 'Sri Lanka', id: 'srilanka' },
+      ],
+    },
+  ];
+
+  toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  closeMenu(): void {
+    this.clearDestinationTimer();
+    this.menuOpen.set(false);
+    this.destinationsOpen.set(false);
+  }
+
+  openDestinations(): void {
+    this.clearDestinationTimer();
+    this.destinationsOpen.set(true);
+  }
+
+  closeDestinationsSoon(): void {
+    this.clearDestinationTimer();
+    this.destinationTimer = setTimeout(() => {
+      this.destinationsOpen.set(false);
+      this.destinationTimer = null;
+    }, 280);
+  }
+
+  toggleDestinations(): void {
+    if (this.destinationsOpen()) {
+      this.clearDestinationTimer();
+      this.destinationsOpen.set(false);
+      return;
+    }
+    this.openDestinations();
+  }
+
+  private clearDestinationTimer(): void {
+    if (this.destinationTimer) {
+      clearTimeout(this.destinationTimer);
+      this.destinationTimer = null;
+    }
+  }
+
+  isActive(link: { commands: string[]; exact?: boolean }): boolean {
+    if (!link.exact) {
+      return false;
+    }
+    const path = this.router.url.split(/[?#]/)[0] || '/';
+    const target = link.commands[0] || '/';
+    if (target === '/packages') {
+      return path === '/packages' || path.startsWith('/packages/');
+    }
+    return path === target;
+  }
+}

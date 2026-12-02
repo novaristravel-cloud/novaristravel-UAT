@@ -1,0 +1,164 @@
+:host {
+  display: block;
+}
+
+.contact-hero {
+  position: relative;
+  overflow: hidden;
+  background: #350811;
+}
+
+.contact-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.contact-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.05);
+}
+
+.contact-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(53, 8, 17, 0.9) 0%,
+    rgba(53, 8, 17, 0.72) 34%,
+    rgba(53, 8, 17, 0.28) 68%,
+    rgba(53, 8, 17, 0.08) 100%
+  );
+}
+
+.contact-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 4rem 1rem 7rem;
+}
+
+.contact-intro {
+  max-width: 36rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  color: #d4af37;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.rule {
+  width: 3rem;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.8);
+}
+
+.contact-hero h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 1rem;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.contact-hero h1 .gold {
+  background: linear-gradient(180deg, #f9dc7a 0%, #eab54c 45%, #c9851f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(40, 4, 8, 0.45));
+}
+
+.lead {
+  max-width: 28rem;
+  margin: 0 0 2rem;
+  color: #e5e5e5;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.625;
+  opacity: 0.95;
+}
+
+.start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgb(249, 216, 126) 0%, rgb(212, 175, 55) 50%, rgb(184, 137, 27) 100%);
+  color: rgb(53, 8, 17);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  box-shadow: rgba(184, 137, 27, 0.4) 0 6px 20px;
+  transition: transform 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+  }
+}
+
+.wave-wrap {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  transform: translateY(2px);
+}
+
+.wave {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .contact-copy {
+    padding: 5rem 1.5rem 9rem;
+  }
+
+  .contact-hero h1 {
+    font-size: 3rem;
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+
+  .wave {
+    height: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-copy {
+    padding: 6rem 2rem 10rem;
+  }
+
+  .contact-hero h1 {
+    font-size: 3.75rem;
+  }
+
+  .wave {
+    height: 6rem;
+  }
+}

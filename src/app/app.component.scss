@@ -1,0 +1,63 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: grid;
+  width: 3.05rem;
+  height: 3.05rem;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f6dd9d 0%, #e8c15a 46%, #d4a033 100%);
+  color: #3a180c;
+  box-shadow:
+    0 10px 20px rgba(54, 9, 13, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  svg {
+    width: 1.7rem;
+    height: 1.7rem;
+    transition: transform 0.2s ease;
+  }
+
+  &.is-on {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  &:hover {
+    background: linear-gradient(180deg, #7a2434 0%, #5c1220 100%);
+    color: #f6dd9d;
+
+    svg {
+      color: #f6dd9d;
+      filter: drop-shadow(0 1px 1px rgba(58, 24, 12, 0.35));
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top svg,
+  .to-top:hover svg {
+    transition: none;
+    transform: none;
+  }
+}

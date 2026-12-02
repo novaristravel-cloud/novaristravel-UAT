@@ -1,0 +1,115 @@
+:host {
+  display: block;
+}
+
+.leaders {
+  background: #faf5ee;
+  padding: 2.5rem 1rem;
+  font-family: "Plus Jakarta Sans", "Outfit", sans-serif;
+}
+
+.leaders-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.leader-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.leader-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid rgba(212, 181, 116, 0.45);
+  border-radius: 1rem;
+  background: rgba(255, 252, 247, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.leader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.leader-card h3 {
+  margin: 0;
+  color: #5c1a28;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  line-height: 1.75rem;
+  text-transform: uppercase;
+}
+
+.leader-role {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(212, 181, 116, 0.22);
+  color: #a07c2e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.leader-line {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-bottom: 1rem;
+  background: rgba(197, 160, 89, 0.65);
+}
+
+.leader-card p {
+  margin: 0;
+  color: #57534e;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.625;
+}
+
+@media (min-width: 640px) {
+  .leaders {
+    padding-inline: 1.5rem;
+  }
+
+  .leader-card {
+    padding: 2rem;
+  }
+
+  .leader-card h3 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .leader-card p {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .leader-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .leaders {
+    padding-inline: 2rem;
+  }
+}

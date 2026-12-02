@@ -1,0 +1,60 @@
+<section class="places" data-purpose="popular-destinations">
+  <div class="places-inner">
+    <div class="section-head">
+      <span class="section-rule"></span>
+      <h2>Explore Our Popular Destinations</h2>
+      <span class="section-rule"></span>
+    </div>
+
+    <div class="carousel">
+      <button type="button" class="carousel-btn prev" (click)="scroll(-1)" aria-label="Previous destination">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </button>
+      <div class="place-grid" #track>
+      <a class="place" href="/#destinations">
+        <img src="/assets/dest-kerala.jpg" alt="Kerala Houseboat in backwaters surrounded by coconut palms" />
+        <span class="place-shade"></span>
+        <span class="place-meta">
+          <span class="place-name">Kerala</span>
+          <span class="place-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.5 16 12 8.5 18.5"></path></svg></span>
+        </span>
+      </a>
+      <a class="place" href="/#destinations">
+        <img src="/assets/dest-dubai.jpg" alt="Dubai Skyline featuring Burj Khalifa at twilight" />
+        <span class="place-shade"></span>
+        <span class="place-meta">
+          <span class="place-name">Dubai</span>
+          <span class="place-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.5 16 12 8.5 18.5"></path></svg></span>
+        </span>
+      </a>
+      <a class="place" href="/#destinations">
+        <img src="/assets/dest-kashmir.jpg" alt="Kashmir Valley with snowy peaks and alpine trees" />
+        <span class="place-shade"></span>
+        <span class="place-meta">
+          <span class="place-name">Kashmir</span>
+          <span class="place-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.5 16 12 8.5 18.5"></path></svg></span>
+        </span>
+      </a>
+      <a class="place" href="/#destinations">
+        <img src="/assets/dest-bali.jpg" alt="Bali Ulun Danu Beratan water temple at sunset" />
+        <span class="place-shade"></span>
+        <span class="place-meta">
+          <span class="place-name">Bali</span>
+          <span class="place-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.5 16 12 8.5 18.5"></path></svg></span>
+        </span>
+      </a>
+      <a class="place" href="/#destinations">
+        <img src="/assets/dest-maldives.jpg" alt="Maldives overwater villas with clear turquoise lagoon" />
+        <span class="place-shade"></span>
+        <span class="place-meta">
+          <span class="place-name">Maldives</span>
+          <span class="place-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.5 16 12 8.5 18.5"></path></svg></span>
+        </span>
+      </a>
+      </div>
+      <button type="button" class="carousel-btn next" (click)="scroll(1)" aria-label="Next destination">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </div>
+</section>
