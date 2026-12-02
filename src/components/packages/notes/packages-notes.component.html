@@ -1,0 +1,37 @@
+<section class="notes">
+  <div class="label">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <circle cx="12" cy="8" r="1.2" fill="currentColor"></circle>
+        <path d="M11 11h1.8v5h1.2v1.2h-4v-1.2h1v-3.8h-1V11z" fill="currentColor"></path>
+      </svg>
+    </span>
+    <h2>
+      <span>Important</span>
+      <span>Information</span>
+    </h2>
+  </div>
+  <div class="columns">
+    <ul>
+      @for (line of left; track line) {
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>{{ line }}</span>
+        </li>
+      }
+    </ul>
+    <ul>
+      @for (line of right; track line) {
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>{{ line }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

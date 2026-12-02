@@ -1,0 +1,402 @@
+@if (item(); as pkg) {
+  <section class="hero">
+    <img [src]="heroImage()" alt="Kerala Backwaters Luxury Houseboat" />
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a routerLink="/">🏠</a>
+        <span>›</span>
+        <a routerLink="/packages">Packages</a>
+        <span>›</span>
+        <span class="current">{{ title() }}</span>
+      </nav>
+      <h1>{{ title() }}</h1>
+      <p>{{ pkg.tagline }}</p>
+      <div class="hero-meta">
+        <div class="rate">
+          <span class="gold">★</span>
+          <span class="score">4.8</span>
+          <span class="muted">(120+ Reviews)</span>
+        </div>
+        <span class="sep">|</span>
+        <div class="pin">
+          <span class="gold">📍</span>
+          <span>{{ exact() ? 'Kerala, India' : pkg.location }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page">
+    <div class="tabs-wrap">
+      <div class="tabs">
+        <button type="button" [class.is-on]="tab() === 'overview'" (click)="showTab('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+          Overview
+        </button>
+        <button type="button" [class.is-on]="tab() === 'itinerary'" (click)="showTab('itinerary')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+          Itinerary
+        </button>
+        <button type="button" [class.is-on]="tab() === 'inclusions'" (click)="showTab('inclusions')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="M22 4 12 14.01 9 11.01"></path></svg>
+          Inclusions
+        </button>
+      </div>
+    </div>
+
+    <main class="grid">
+      <section class="main">
+        @if (tab() === 'overview') {
+        <div id="overview" class="panel about">
+          <div class="about-copy">
+            <h2 class="lux">About This Package</h2>
+            <p>{{ pkg.about }}</p>
+            <div class="features">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><strong>{{ pkg.days }} Days</strong><span>{{ pkg.nights }} Nights</span></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg><strong>{{ placeLine().main }}</strong><span>&amp; {{ placeLine().rest || pkg.location }}</span></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"></path></svg><strong>Premium</strong><span>Stay</span></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg><strong>Private</strong><span>Transfers</span></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2v6a3 3 0 0 1-3 3 3 3 0 0 1-3-3V2M15 11v11M15 2v4M5 2c1.66 0 3 1.34 3 3v6c0 1.66-1.34 3-3 3V2zM5 14v8"></path></svg><strong>Daily</strong><span>Meals</span></div>
+            </div>
+          </div>
+          <button type="button" class="video" (click)="scrollTo('gallery')">
+            <img [src]="videoImage()" alt="Houseboat video thumbnail" />
+            <span class="veil"></span>
+            <span class="play"><span class="disc"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></span></span>
+            <span class="watch">Watch Video <span>▶</span></span>
+          </button>
+        </div>
+        <div class="panel brief">
+          <div class="brief-head">
+            <div>
+              <span class="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg></span>
+              <h2 class="lux">Detailed Itinerary</h2>
+            </div>
+            <button type="button" (click)="showTab('itinerary')">View Full Itinerary <span>→</span></button>
+          </div>
+          <div class="steps">
+            @for (day of pkg.plan; track day.title; let i = $index) {
+              <div>
+                <span class="dot"></span>
+                <div>
+                  <div class="step-title">Day {{ i + 1 }} <span class="bar">|</span> <strong>{{ day.title }}</strong></div>
+                  <p>{{ day.text }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+        }
+
+        @if (tab() === 'itinerary') {
+        <div class="journey" id="curated-itinerary-container">
+          <div class="journey-top">
+            <div class="journey-intro">
+              <div class="kicker"><span class="gold-dot"></span><span>Curated Route</span><span class="sep">•</span><span class="len">{{ duration(pkg) }}</span></div>
+              <h2 class="lux">Day-by-Day Journey &amp; Experience</h2>
+              <p>{{ journeyBlurb() }}</p>
+            </div>
+            <div class="journey-actions">
+              <button type="button" (click)="setAllDays(true)">Expand All</button>
+              <button type="button" (click)="setAllDays(false)">Collapse All</button>
+            </div>
+            <div class="flow">
+              <span class="flow-label">Route Flow</span>
+              @for (stop of routeStops(); track stop; let last = $last) {
+                <span class="stop">{{ stop }}</span>
+                @if (!last) { <span class="to">→</span> }
+              }
+            </div>
+          </div>
+          <div class="days">
+            @for (day of journey(); track day.title; let i = $index) {
+              <article class="day">
+                <button type="button" class="day-bar" (click)="toggleDay(i)">
+                  <span class="num lux">{{ dayNo(i) }}</span>
+                  <span class="day-copy">
+                    <span class="day-title"><strong>{{ day.title }}</strong>@if (day.distance) { <span class="miles">{{ day.distance }}</span> }</span>
+                    <span class="day-sum">{{ day.summary }}</span>
+                  </span>
+                  <span class="chev" [class.is-shut]="!isOpen(i)">▲</span>
+                </button>
+                @if (isOpen(i)) {
+                  <div class="day-body">
+                    <div class="slots">
+                      @for (slot of day.slots; track slot.label) {
+                        <div><span class="mark"></span><span class="when">{{ slot.label }}</span><span class="dash">—</span><p>{{ slot.text }}</p></div>
+                      }
+                    </div>
+                    <div class="stay-row">
+                      <div><span>{{ day.stayLabel }}:</span> {{ day.stay }} <span class="sep">•</span> <span>Meals:</span> {{ day.meals }}</div>
+                      <em [class.is-amber]="day.perkTone === 'amber'">{{ day.perk }}</em>
+                    </div>
+                  </div>
+                }
+              </article>
+            }
+          </div>
+        </div>
+        }
+
+        @if (tab() === 'inclusions') {
+        <div class="inc-stack">
+          <div class="inc-card">
+            <div class="inc-lead">
+              <div class="eyebrow"><span></span> Curated Specifications</div>
+              <h2 class="lux">Inclusions &amp; Exclusions</h2>
+              <p>Every detail engineered for effortless luxury. Complete transparency, bespoke services, and tranquil indulgence across God's Own Country with zero concealed fees.</p>
+            </div>
+            <div class="specs">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7v11m0-4h18m0-7v11"></path><circle cx="7" cy="10" r="1.5" fill="currentColor"></circle></svg><strong>4 Nights</strong><span>5★ Resort &amp; Cruise</span></div>
+              <div class="is-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8v10M18 8a3 3 0 0 0-3-3M6 4v5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4M8 11v7M4 18h16"></path></svg><strong>Gourmet Dining</strong><span>Daily Chef Curation</span></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14M3 13l2-6h14l2 6M3 13h18v4H3z"></path><circle cx="7.5" cy="16" r="1.2" fill="currentColor"></circle><circle cx="16.5" cy="16" r="1.2" fill="currentColor"></circle></svg><strong>Private Sedan</strong><span>Dedicated Chauffeur</span></div>
+              <div class="is-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><strong>All Taxes Paid</strong><span>Zero Surcharges</span></div>
+            </div>
+          </div>
+
+          <div class="inc-card">
+            <div class="inc-head">
+              <div><span class="eyebrow plain">Complimentary Privileges</span><h3 class="lux">What Is Included</h3></div>
+              <em>6 Signature Experiences</em>
+            </div>
+            <div class="inc-list">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"></path></svg><div><div class="row"><h4>4-Night Luxury Accommodation</h4><em>5-Star Verified</em></div><p>3 nights in an authentic 5-star Heritage Lake Resort (Kumarakom / Munnar mist hills) accompanied by 1 night aboard an exclusive, private air-conditioned deluxe houseboat gliding through the Alleppey backwaters.</p></div></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15h16M6 15a6 6 0 0 1 12 0M12 4v2"></path></svg><div><div class="row"><h4>Daily Gourmet Dining &amp; Houseboat Sadhya</h4><em>All Meals Aboard</em></div><p>Sumptuous daily regional breakfast buffets at your resorts, plus an authentic multi-course Kerala Sadhya banana-leaf luncheon, sunset plantation high tea, and private candlelit evening dining prepared by your dedicated cruise chef.</p></div></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14M3 13l2-6h14l2 6M3 13h18v4H3z"></path></svg><div><div class="row"><h4>Private Chauffeur &amp; Executive AC Sedan</h4><em>Door-to-Door</em></div><p>Seamless personal chauffeur transfers in a sanitized executive sedan from Cochin International Airport (COK) reception to resort check-ins, remote vantage points, and return departure.</p></div></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18c2 2 4 2 6 0s4-2 6 0 4 2 6 0M4 14l8-8 8 8"></path></svg><div><div class="row"><h4>Exclusive Houseboat Expedition</h4><em>Kettuvallam Heritage</em></div><p>A fully private traditional wooden Kettuvallam journey. Includes tender coconut welcome refreshments upon embarkation, dedicated attendant butler, and quiet evening docking along secluded backwater canals.</p></div></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="10" r="3"></circle><circle cx="16" cy="10" r="3"></circle><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"></path></svg><div><div class="row"><h4>Curated Heritage &amp; Cultural Immersions</h4><em>VIP Access</em></div><p>Private guided spice plantation walk in Munnar hills, reserved front-row entry tickets for Cochin Kathakali theatrical dance &amp; makeup ritual, plus Tata Tea Heritage Museum excursion.</p></div></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"></path><path d="M9 8h6M9 12h6M9 16h4"></path></svg><div><div class="row"><h4>Taxes, Tolls &amp; Complete Government Permits</h4><em>Zero Surcharges</em></div><p>All national interstate permits, high-range toll roads, driver night allowance, parking tariffs, fuel charges, and 5% GST are fully covered with no on-road surprises.</p></div></div>
+            </div>
+          </div>
+
+          <div class="inc-card">
+            <div class="inc-head">
+              <div><span class="eyebrow plain">Personal Discretion</span><h3 class="lux">What Is Excluded</h3></div>
+              <span class="quiet">Clear Terms</span>
+            </div>
+            <div class="ex-grid">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"></path></svg><div><h5>Airfare &amp; Railway</h5><p>Domestic or international flights to Cochin (COK) or onward rail tickets.</p></div></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg><div><h5>Optional Adventure Sports</h5><p>Periyar bamboo rafting, elephant sanctuaries, or high-speed lake safaris.</p></div></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16l-6 7v5H10v-5z"></path></svg><div><h5>Personal Expenses</h5><p>Laundry, alcoholic beverages, phone services, and customary crew gratuities.</p></div></div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM12 8v8M8 12h8"></path></svg><div><h5>Travel &amp; Medical Insurance</h5><p>Comprehensive international travel insurance (selectable at checkout).</p></div></div>
+              <div class="wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h4l2-3h4l2 3h4v11H4z"></path><circle cx="12" cy="13" r="3"></circle></svg><div><h5>Special Photography Permits</h5><p>Commercial or drone camera permits at historical temples or monuments outside scheduled excursions.</p></div></div>
+            </div>
+          </div>
+
+          <div class="inc-card">
+            <div class="inc-head">
+              <div><span class="eyebrow plain">Enhance Your Voyage</span><h3 class="lux">Curated Upgrades &amp; Bespoke Add-Ons</h3></div>
+              <span class="quiet desk">Instant Concierge Customization</span>
+            </div>
+            <div class="addons">
+              @for (item of upgrades; track item.id) {
+                <button type="button" class="addon" [class.is-on]="hasAddon(item.id)" (click)="toggleAddon(item.id)">
+                  <span class="addon-top"><span class="addon-mark">+</span><span class="box" [class.is-on]="hasAddon(item.id)">✓</span></span>
+                  <strong>{{ item.title }}</strong>
+                  <p>{{ item.text }}</p>
+                  <span class="addon-foot"><b>+{{ money(item.price) }}</b><span>{{ item.unit }}</span></span>
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+        }
+      </section>
+
+      <aside class="side" [class.is-sticky]="tab() === 'inclusions'">
+        @if (tab() !== 'inclusions') {
+        <div class="price">
+          <div class="price-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><span class="lux">Package Price</span></div>
+          <div class="price-body">
+            <p class="now">{{ money(priceAmount()) }} <span>per person</span></p>
+            <p class="was"><s>{{ money(wasAmount()) }}</s> <em>{{ discount() }}% OFF</em></p>
+            <dl>
+              <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg> Travel Date:</dt><dd>{{ pkg.season }}</dd></div>
+              <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> Duration:</dt><dd>{{ duration(pkg) }}</dd></div>
+              <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Type:</dt><dd>{{ pkg.tripLabel }}</dd></div>
+            </dl>
+            <div class="price-actions">
+              <button type="button" class="book" (click)="openBooking()">Book This Package <span>→</span></button>
+              <p class="or">or</p>
+              <button type="button" class="wa" (click)="chat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Chat on WhatsApp</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="why">
+          <h3 class="lux"><span>💎</span> Why Choose Novaris?</h3>
+          <ul>
+            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Curated Premium Packages</li>
+            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Transparent Pricing</li>
+            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Expert Travel Support</li>
+            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Memorable Experiences</li>
+          </ul>
+        </div>
+
+        <div id="gallery" class="polaroids">
+          <figure class="back">
+            <img [src]="palmImage()" alt="Scenic Kerala Palms" />
+            <figcaption>Lush Alleppey Waters</figcaption>
+          </figure>
+          <figure class="front">
+            <img [src]="boatImage()" alt="Scenic Kerala Houseboat" />
+            <figcaption>Kerala Houseboat Experience</figcaption>
+          </figure>
+        </div>
+        } @else {
+        <div class="price">
+          <div class="price-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg><span class="lux">Package Price</span></div>
+          <div class="price-body">
+            <p class="now">{{ money(quotedPrice()) }} <span>per person</span></p>
+            <p class="was"><s>{{ money(wasAmount()) }}</s> <em>{{ discount() }}% OFF</em></p>
+            <dl>
+              <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg> Travel Date:</dt><dd>{{ pkg.season }}</dd></div>
+              <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> Duration:</dt><dd>{{ duration(pkg) }}</dd></div>
+              <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Type:</dt><dd>{{ pkg.tripLabel }}</dd></div>
+            </dl>
+            <div class="price-actions">
+              <button type="button" class="book" (click)="openBooking()">Book This Package <span>→</span></button>
+              <p class="or">or</p>
+              <button type="button" class="wa" (click)="chat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Chat on WhatsApp</button>
+            </div>
+          </div>
+        </div>
+        <div class="why quote-why">
+          <h3 class="lux"><span>💎</span> Why Choose Novaris?</h3>
+          <ul>
+            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><b>Curated Premium Packages</b><small>Handpicked private stays inspected for perfection.</small></span></li>
+            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><b>Transparent Pricing</b><small>Guaranteed no hidden tolls, taxes, or surcharges.</small></span></li>
+            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><b>Expert Travel Concierge</b><small>Dedicated 24/7 personal manager during travel.</small></span></li>
+            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><b>Memorable Experiences</b><small>Private access to secluded lagoons and local heritage.</small></span></li>
+          </ul>
+        </div>
+        <div class="shot-card">
+          <span>Captured By Explorers</span>
+          <div class="mini-polaroids">
+            <figure><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz_tI_qb-SgeluBykazDOwcII2jdNcuHuQ5LCEfu2kWU9uGjl_PVdjz25EiKXIY5OjCZfnJ-JmzDcBO9N8UkAD0qC48X-55xfqJ4kEeQrI_clK0uog7E2rlXTk7gCoJ80RytwxjVrcmXVse1QUOdmuojYbaAvcttUPcHfCjUM-fLI3eAtlcImie1tfERvLzVRrO3IbKDrJIec4amFp0GWZWhLSDdeRkErdUwRRlu0" alt="Cochin heritage" /><figcaption>Cochin Heritage</figcaption></figure>
+            <figure class="is-front"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGlmaUvEGtwCc9R_j8HQKL6YvVbdHT9Dg7jX8388xfMT0apYHYSkqW9J2pQBRgRgdGYKwgp96YvT3avEyngtXvUfelSKGZ7wfqtxEWCvFsAbyxELBtZcNAcgGQ3z8HB9zu0zTGetrSAN5Egcg38aNp5zTXFtgVCfq67136FwQgSbBW_-vY7L951uaE8pcSWT8tBQlmo5Uqd8WQlJeEj8GGNZLZydRjOltcDu9ERWs" alt="Kerala houseboat" /><figcaption>Kerala Houseboat Experience</figcaption></figure>
+          </div>
+          <p>Over 1,200+ discerning travelers hosted since 2021.</p>
+        </div>
+        }
+      </aside>
+    </main>
+
+    <section class="also">
+      <div class="also-head">
+        <div class="also-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polygon class="needle" points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          <h2 class="lux">You May Also Like</h2>
+        </div>
+        <a class="more" routerLink="/packages"><span>View More Packages</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      </div>
+      <div class="also-grid">
+        @for (card of suggestions; track card.title) {
+          <article class="suggest" (click)="openSuggestion(card)">
+            <div>
+              <div class="shot">
+                <img [src]="card.image" [alt]="card.alt" />
+                <button type="button" class="fav" [class.is-on]="saved().includes(card.title)" [attr.aria-label]="'Favorite ' + card.title" (click)="$event.stopPropagation(); toggleSave(card.title)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+              </div>
+              <h3>{{ card.title }}</h3>
+            </div>
+            <div class="suggest-foot">
+              <span class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span>{{ card.duration }}</span></span>
+              <span class="suggest-price">{{ money(card.price) }}
+                <a class="go" [routerLink]="card.id ? ['/packages', card.id] : '/packages'" [attr.aria-label]="'View ' + card.title" (click)="$event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
+              </span>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="trust-item">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+        <div><strong>Secure Booking</strong><small>Encrypted &amp; Guaranteed</small></div>
+      </div>
+      <div class="trust-item">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path><path d="M12 8v4"></path><circle cx="12" cy="15" r="0.5" fill="currentColor"></circle></svg></span>
+        <div><strong>24/7 Travel Support</strong><small>Dedicated Concierge</small></div>
+      </div>
+      <div class="trust-item">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"></path><circle cx="12" cy="12" r="4"></circle></svg></span>
+        <div><strong>Trusted Travel Partner</strong><small>Certified Luxury Agency</small></div>
+      </div>
+      <div class="trust-item">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path><path d="M8 21l4-2 4 2"></path></svg></span>
+        <div><strong>100% Satisfaction</strong><small>Rated 4.8/5 by Travelers</small></div>
+      </div>
+    </section>
+  </div>
+
+  @if (bookingOpen()) {
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" (click)="closeBooking()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <header>
+          <div>
+            <span>Luxury Experience</span>
+            <h3 id="modal-title">Book {{ title() }}</h3>
+            <p>{{ duration(pkg) }} • From {{ money(priceAmount()) }} / person</p>
+          </div>
+          <button type="button" (click)="closeBooking()" aria-label="Close modal">✕</button>
+        </header>
+        @if (!booked()) {
+          <form (submit)="confirmEnquiry($event)">
+            <div class="pair">
+              <label>Full Name *<input required [value]="fullName()" (input)="fullName.set($any($event.target).value)" placeholder="e.g., Alistair Vance" /></label>
+              <label>Phone Number *
+                <span class="tel"><span>+91</span><input required inputmode="numeric" [value]="phone()" (input)="keepPhone($event)" placeholder="98765 43210" /></span>
+              </label>
+            </div>
+            <div class="pair">
+              <label>Preferred Travel Month
+                <select [value]="month()" (change)="month.set($any($event.target).value)">
+                  @for (name of months; track name) { <option [value]="name">{{ name }}</option> }
+                </select>
+              </label>
+              <label>Houseboat Category
+                <select [value]="stay()" (change)="stay.set($any($event.target).value)">
+                  @for (name of stays; track name) { <option [value]="name">{{ name }}</option> }
+                </select>
+              </label>
+            </div>
+            <div class="travellers">
+              <strong>Number of Travellers</strong>
+              <div class="pair">
+                <div class="count"><span>Adults (12+ yrs)</span><span><button type="button" (click)="changeCount('adults', -1)">-</button>{{ adults() }}<button type="button" (click)="changeCount('adults', 1)">+</button></span></div>
+                <div class="count"><span>Children (&lt;12)</span><span><button type="button" (click)="changeCount('children', -1)">-</button>{{ children() }}<button type="button" (click)="changeCount('children', 1)">+</button></span></div>
+              </div>
+              <p>Estimated Total ({{ adults() }} Adults{{ children() ? ' + ' + children() + ' Child' : '' }} × {{ money(priceAmount()) }}) <b>{{ money(estimate()) }}</b></p>
+              <small>* All taxes, luxury cruise permits &amp; chauffeur transfers included. No hidden charges.</small>
+            </div>
+            <label>Special Requests or Customizations
+              <textarea rows="2" [value]="notes()" (input)="notes.set($any($event.target).value)" placeholder="E.g., Honeymoon candlelit dinner, vegetarian meal preferences, airport pickup timing..."></textarea>
+            </label>
+            <label class="check"><input type="checkbox" [checked]="whatsappOptIn()" (change)="whatsappOptIn.set($any($event.target).checked)" /> Receive customized itinerary &amp; price lock on WhatsApp</label>
+            <button type="submit" class="book">Confirm Enquiry &amp; Connect with Concierge <span>→</span></button>
+            <button type="button" class="wa" (click)="chat()">💬 Enquire directly on WhatsApp</button>
+          </form>
+        } @else {
+          <div class="success">
+            <span class="tick">✓</span>
+            <span class="kicker">Enquiry Confirmed</span>
+            <h3>Thank You, Explorer!</h3>
+            <p>Your curated {{ title() }} enquiry has been reserved. A dedicated Novaris private travel concierge is assigned to your itinerary.</p>
+            <div class="ref">
+              <small>Enquiry Reference</small>
+              <strong>#{{ reference() }} <em>Active</em></strong>
+              <span>{{ title() }} ({{ pkg.days }}D/{{ pkg.nights }}N) • {{ adults() }} Guests</span>
+            </div>
+            <button type="button" class="wa go" (click)="chat()">💬 Connect with Concierge on WhatsApp</button>
+            <button type="button" class="back" (click)="closeBooking()">Back to Package</button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+}
