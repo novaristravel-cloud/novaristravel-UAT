@@ -1,12 +1,12 @@
 import { Component, HostListener, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { GetawayBannerModule } from './components/getaway-banner/getaway-banner.module';
 import { HeaderModule } from './components/header/header.module';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [HeaderModule, GetawayBannerModule, RouterOutlet],
+  imports: [HeaderModule, GetawayBannerModule, RouterLink, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
