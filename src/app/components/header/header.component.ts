@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LucideArrowRight, LucideChevronDown, LucideMenu, LucideX } from '@lucide/angular';
 
@@ -9,7 +9,7 @@ import { LucideArrowRight, LucideChevronDown, LucideMenu, LucideX } from '@lucid
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnDestroy {
   private readonly router = inject(Router);
 
   readonly menuOpen = signal(false);
@@ -53,14 +53,20 @@ export class HeaderComponent {
     },
   ];
 
+  ngOnDestroy(): void {
+    this.setPageScroll(false);
+  }
+
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);
+    this.setPageScroll(this.menuOpen());
   }
 
   closeMenu(): void {
     this.clearDestinationTimer();
     this.menuOpen.set(false);
     this.destinationsOpen.set(false);
+    this.setPageScroll(false);
   }
 
   openDestinations(): void {
@@ -83,6 +89,10 @@ export class HeaderComponent {
       return;
     }
     this.openDestinations();
+  }
+
+  private setPageScroll(locked: boolean): void {
+    document.documentElement.style.overflow = locked ? 'hidden' : '';
   }
 
   private clearDestinationTimer(): void {

@@ -167,8 +167,8 @@
 
 .nav {
   display: inline-flex;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2.85rem;
+  height: 2.85rem;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -177,11 +177,11 @@
   background: #e8b423;
   color: #3a2208;
   cursor: pointer;
-  box-shadow: 0 6px 12px rgba(40, 24, 10, 0.12);
+  box-shadow: 0 8px 16px rgba(40, 24, 10, 0.16);
 
   svg {
-    width: 0.9rem;
-    height: 0.9rem;
+    width: 1.45rem;
+    height: 1.45rem;
   }
 
   &:hover:not(:disabled) {

@@ -99,18 +99,20 @@
       <nav class="mobile-nav-inner">
         @for (link of links; track link.label) {
           @if (link.dropdown) {
-            <button type="button" class="mobile-parent" (click)="toggleDestinations()">
+            <button type="button" class="mobile-parent" [class.is-open]="destinationsOpen()" (click)="toggleDestinations()">
               {{ link.label }}
               <svg lucideChevronDown [size]="14"></svg>
             </button>
             @if (destinationsOpen()) {
-              @for (group of destinationGroups; track group.title) {
-                <span class="mobile-group">{{ group.title }}</span>
-                @for (item of group.items; track item.id) {
-                  <a class="mobile-child" [routerLink]="['/packages', item.id]" (click)="closeMenu()">{{ item.label }}</a>
+              <div class="mobile-dest">
+                @for (group of destinationGroups; track group.title) {
+                  <span class="mobile-group">{{ group.title }}</span>
+                  @for (item of group.items; track item.id) {
+                    <a class="mobile-child" [routerLink]="['/packages', item.id]" (click)="closeMenu()">{{ item.label }}</a>
+                  }
                 }
-              }
-              <a class="mobile-child" routerLink="/packages" (click)="closeMenu()">View All Packages</a>
+                <a class="mobile-all" routerLink="/packages" (click)="closeMenu()">View All Packages</a>
+              </div>
             }
           } @else {
             <a [routerLink]="link.commands" [fragment]="link.fragment" [class.is-active]="isActive(link)" (click)="closeMenu()">
