@@ -60,19 +60,19 @@ main {
 
 @media (max-width: 767px) {
   :host {
-    padding-bottom: 4.75rem;
+    padding-bottom: 5.6rem;
   }
 
   .float-dock {
     position: fixed;
     left: 50%;
-    bottom: 0.75rem;
+    bottom: 0.65rem;
     z-index: 45;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: min(22.5rem, calc(100% - 1.25rem));
-    padding: 0.55rem 0.85rem;
+    width: min(24rem, calc(100% - 1rem));
+    padding: 0.7rem 0.85rem;
     border: 1px solid rgba(232, 197, 106, 0.55);
     border-radius: 999px;
     background: #340610;
@@ -81,21 +81,21 @@ main {
 
     a {
       display: grid;
-      width: 2.55rem;
-      height: 2.55rem;
+      width: 3.15rem;
+      height: 3.15rem;
       place-items: center;
       color: #f0d78c;
       text-decoration: none;
     }
 
     svg {
-      width: 1.4rem;
-      height: 1.4rem;
+      width: 1.95rem;
+      height: 1.95rem;
     }
   }
 
   .to-top {
-    bottom: 5.35rem;
+    bottom: 6.15rem;
   }
 }
 

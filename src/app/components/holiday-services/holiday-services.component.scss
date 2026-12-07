@@ -33,7 +33,7 @@
   gap: 0.7rem;
   margin: 0;
   color: #f3cb68;
-  font-size: 0.72rem;
+  font-size: 0.81rem;
   font-weight: 700;
   letter-spacing: 0.34em;
   text-transform: uppercase;
@@ -71,7 +71,7 @@ h2 {
   max-width: 40rem;
   margin: 0.75rem auto 0;
   color: rgba(255, 248, 236, 0.88);
-  font-size: 0.92rem;
+  font-size: 1.035rem;
   line-height: 1.55;
 
   span {
@@ -80,15 +80,34 @@ h2 {
 }
 
 .tabs {
+  position: relative;
   display: inline-flex;
   gap: 0.2rem;
   margin-top: 1.1rem;
   padding: 0.28rem;
+  overflow: hidden;
   border: 1px solid rgba(255, 236, 205, 0.35);
   border-radius: 999px;
   background: rgba(36, 6, 12, 0.28);
+  animation: services-tab-glow 2.4s ease-in-out infinite;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -45%;
+    z-index: 3;
+    width: 38%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 248, 220, 0.72), transparent);
+    transform: skewX(-18deg);
+    pointer-events: none;
+    animation: services-tab-shine 2.6s ease-in-out infinite;
+  }
 
   button {
+    position: relative;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -100,7 +119,7 @@ h2 {
     background: transparent;
     color: #fff;
     font-family: inherit;
-    font-size: 0.84rem;
+    font-size: 0.945rem;
     font-weight: 700;
     cursor: pointer;
   }
@@ -202,7 +221,7 @@ h3 {
   margin: 0.05rem 0 0;
   color: #6a1a28;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.12rem;
+  font-size: 1.26rem;
   font-weight: 700;
   line-height: 1.2;
 
@@ -221,7 +240,7 @@ h3 {
 article p {
   margin: 0.35rem 0 0;
   color: #5f5952;
-  font-size: 0.82rem;
+  font-size: 0.923rem;
   line-height: 1.5;
 }
 
@@ -247,14 +266,14 @@ article p {
 
   strong {
     color: #7a1c2e;
-    font-size: 0.78rem;
+    font-size: 0.878rem;
     line-height: 1.2;
   }
 
   small {
     margin-top: 0.12rem;
     color: #8a837a;
-    font-size: 0.7rem;
+    font-size: 0.788rem;
   }
 }
 
@@ -297,7 +316,7 @@ article p {
   border-radius: 999px;
   background: linear-gradient(180deg, #f6dd9d, #e4bc58);
   color: #6a3414;
-  font-size: 0.78rem;
+  font-size: 0.878rem;
   font-weight: 800;
 
   svg {
@@ -317,7 +336,7 @@ article p {
   margin: 0;
   padding-left: 1.35rem;
   color: #5f5952;
-  font-size: 0.78rem;
+  font-size: 0.878rem;
   line-height: 1.45;
 
   & + li {
@@ -345,7 +364,7 @@ article p {
   border-radius: 999px;
   background: linear-gradient(180deg, #7a2434 0%, #5c1220 100%);
   color: #fff;
-  font-size: 0.78rem;
+  font-size: 0.878rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-align: center;
@@ -356,7 +375,7 @@ article p {
   &::after {
     content: "→";
     margin-left: 0.45rem;
-    font-size: 1rem;
+    font-size: 1.125rem;
   }
 }
 
@@ -384,7 +403,7 @@ article p {
 
 @media (min-width: 1024px) {
   .services {
-    padding: 1rem 2rem 3.5rem;
+    padding: 1rem 0rem 3.5rem;
   }
 
   h2 {
@@ -458,7 +477,39 @@ article p {
 
   article p {
     margin-top: 0.45rem;
-    font-size: 0.88rem;
+    font-size: 0.99rem;
     line-height: 1.55;
+  }
+}
+
+@keyframes services-tab-shine {
+  0%,
+  42% {
+    left: -45%;
+  }
+
+  78%,
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes services-tab-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(246, 221, 157, 0.2);
+  }
+
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 220, 0.45),
+      0 0 16px 3px rgba(246, 221, 157, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs,
+  .tabs::after {
+    animation: none;
   }
 }

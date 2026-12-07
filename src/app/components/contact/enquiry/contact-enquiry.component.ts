@@ -212,19 +212,30 @@ export class ContactEnquiryComponent {
     }
 
     const value = this.form.getRawValue();
-    const lines = [
-      'Plan Your Journey',
-      `Full Name: ${value.fullName}`,
-      `Phone: ${value.phone}`,
-      value.email ? `Email: ${value.email}` : '',
-      `Destination: ${value.destination}`,
-      `Travel Type: ${value.travelType}`,
-      `Travel Month: ${value.travelMonth}`,
-      `Departure City: ${value.departureCity}`,
-      `Travellers: ${value.travellers}${value.partySize ? ` (${value.partySize})` : ''}`,
-      value.budget ? `Budget per Person: ${value.budget}` : '',
-      value.message ? `Message: ${value.message}` : '',
+    const phone = /^[0-9]{10}$/.test(value.phone) ? `+91 ${value.phone}` : value.phone;
+    const details = [
+      `*Full name:* ${value.fullName}`,
+      `*Phone:* ${phone}`,
+      value.email ? `*Email:* ${value.email}` : '',
+      `*Destination:* ${value.destination}`,
+      `*Travel style:* ${value.travelType}`,
+      `*Preferred month:* ${value.travelMonth}`,
+      `*Departure city:* ${value.departureCity}`,
+      `*Travellers:* ${this.travellerDisplay}`,
+      value.budget ? `*Budget per person:* ${value.budget}` : '',
+      value.message ? `*Special request:* ${value.message}` : '',
     ].filter(Boolean);
+    const lines = [
+      'Dear Novaris Travel,',
+      '',
+      'I would like to plan a journey and kindly request your assistance with the details below.',
+      '',
+      ...details,
+      '',
+      'I look forward to your recommendations.',
+      '',
+      'With kind regards',
+    ];
 
     const url = `https://wa.me/919600089904?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener');

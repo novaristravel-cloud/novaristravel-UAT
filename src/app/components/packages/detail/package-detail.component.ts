@@ -1,6 +1,7 @@
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { combineLatest } from 'rxjs';
 import { HolidayPackage, findHolidayPackage, packageOffer } from '../data/holiday-packages';
 
 const HERO =
@@ -171,6 +172,7 @@ export class PackageDetailComponent {
     },
   ];
 
+  readonly searchTrip = signal<{ type: string; from: string; to: string; travellers: string } | null>(null);
   readonly exact = computed(() => this.item()?.id === 'kerala');
   readonly title = computed(() => (this.exact() ? 'Kerala Backwaters' : this.item()?.title ?? ''));
   readonly priceAmount = computed(() => this.item()?.price ?? 0);
@@ -209,22 +211,29 @@ export class PackageDetailComponent {
   });
 
   constructor() {
-    this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
-      const found = findHolidayPackage(params.get('id'));
-      if (!found) {
-        void this.router.navigate(['/packages']);
-        return;
-      }
-      this.item.set(found);
-      this.bookingOpen.set(false);
-      this.booked.set(false);
-      this.adults.set(2);
-      this.children.set(0);
-      this.tab.set('overview');
-      this.pickedAddons.set([]);
-      this.openDays.set([0, 1, 2, 3, 4, 5, 6]);
-      window.scrollTo(0, 0);
-    });
+    combineLatest([this.route.paramMap, this.route.queryParamMap])
+      .pipe(takeUntilDestroyed())
+      .subscribe(([params, query]) => {
+        const found = findHolidayPackage(params.get('id'));
+        if (!found) {
+          void this.router.navigate(['/packages']);
+          return;
+        }
+        const type = query.get('type') ?? '';
+        const from = query.get('from') ?? '';
+        const to = query.get('to') ?? '';
+        const travellers = query.get('travellers') ?? '';
+        this.searchTrip.set(type || from || to || travellers ? { type, from, to, travellers } : null);
+        this.item.set(found);
+        this.bookingOpen.set(false);
+        this.booked.set(false);
+        this.adults.set(2);
+        this.children.set(0);
+        this.tab.set('overview');
+        this.pickedAddons.set([]);
+        this.openDays.set([0, 1, 2, 3, 4, 5, 6]);
+        window.scrollTo(0, 0);
+      });
   }
 
   @HostListener('document:keydown.escape')
@@ -236,8 +245,57 @@ export class PackageDetailComponent {
     return `₹${new Intl.NumberFormat('en-IN').format(amount)}`;
   }
 
+  stayLength(item: HolidayPackage): { days: number; nights: number } {
+    const trip = this.searchTrip();
+    if (trip?.from && trip.to) {
+      const start = this.utcDay(trip.from);
+      const end = this.utcDay(trip.to);
+      if (start !== null && end !== null && end >= start) {
+        const nights = Math.round((end - start) / 86400000);
+        return { days: nights + 1, nights };
+      }
+    }
+    return { days: item.days, nights: item.nights };
+  }
+
   duration(item: HolidayPackage): string {
-    return `${item.days} Days / ${item.nights} Nights`;
+    const { days, nights } = this.stayLength(item);
+    const dayLabel = days === 1 ? 'Day' : 'Days';
+    const nightLabel = nights === 1 ? 'Night' : 'Nights';
+    return `${days} ${dayLabel} / ${nights} ${nightLabel}`;
+  }
+
+  private utcDay(iso: string): number | null {
+    const [year, month, day] = iso.split('-').map(Number);
+    if (!year || !month || !day) {
+      return null;
+    }
+    return Date.UTC(year, month - 1, day);
+  }
+
+  travelDateLabel(item: HolidayPackage): string {
+    const trip = this.searchTrip();
+    if (trip?.from) {
+      const end = trip.to ? ` – ${this.formatIso(trip.to)}` : '';
+      return `${this.formatIso(trip.from)}${end}`;
+    }
+    return item.season;
+  }
+
+  travellerLabel(item: HolidayPackage): string {
+    return this.searchTrip()?.travellers || item.tripLabel;
+  }
+
+  private formatIso(iso: string): string {
+    const [year, month, day] = iso.split('-').map(Number);
+    if (!year || !month || !day) {
+      return iso;
+    }
+    return new Intl.DateTimeFormat('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(year, month - 1, day));
   }
 
   scrollTo(id: string): void {
@@ -277,6 +335,33 @@ export class PackageDetailComponent {
     this.bookingOpen.set(true);
   }
 
+  bookPackage(): void {
+    const pkg = this.item();
+    const trip = this.searchTrip();
+    const destination = pkg?.title ?? '';
+    const details = [
+      `*Package:* ${this.title()}`,
+      `*Fare:* ${this.money(this.priceAmount())} per person`,
+      trip?.type ? `*Category:* ${trip.type}` : '',
+      destination && destination !== this.title() ? `*Destination:* ${destination}` : '',
+      pkg ? `*Travel dates:* ${this.travelDateLabel(pkg)}` : '',
+      pkg ? `*Travellers:* ${this.travellerLabel(pkg)}` : '',
+      pkg ? `*Duration:* ${this.duration(pkg)}` : '',
+    ].filter(Boolean);
+    const lines = [
+      'Dear Novaris Travel,',
+      '',
+      'I would like to request a reservation for the journey detailed below, and would be grateful for your confirmation.',
+      '',
+      ...details,
+      '',
+      'Kindly confirm availability and advise on the next steps at your earliest convenience.',
+      '',
+      'With kind regards',
+    ];
+    window.open(`https://wa.me/919600089904?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+  }
+
   closeBooking(): void {
     this.bookingOpen.set(false);
   }
@@ -307,9 +392,7 @@ export class PackageDetailComponent {
   }
 
   chat(): void {
-    const title = this.title();
-    const text = `Hello Novaris Travel, I am interested in the ${title} package (${this.item() ? this.duration(this.item()!) : ''}, from ${this.money(this.priceAmount())} per person).`;
-    window.open(`https://wa.me/919600089904?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    window.open('https://wa.me/919600089904', '_blank', 'noopener');
   }
 
   confirmEnquiry(event: Event): void {

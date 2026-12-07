@@ -30,6 +30,7 @@
   body {
     margin: 0;
     font-family: var(--font-sans);
+    font-size: 18px;
     color: var(--color-ink);
     background: var(--color-cream);
     -webkit-font-smoothing: antialiased;

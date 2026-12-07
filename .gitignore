@@ -1,0 +1,12 @@
+# Ignore Node dependencies
+node_modules/
+
+# Ignore README file
+README.md
+
+# Environment files
+.env
+.env.*
+
+# Ignore logs
+*.log

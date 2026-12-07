@@ -39,7 +39,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     alt: 'Kerala backwaters houseboat',
     badge: '👑 Popular Choice',
     badgeTone: 'gold',
-    hotel: 'Hotel (3-Star)',
+    hotel: 'Hotel (3‑Star)',
     meals: 'Breakfast (4)',
     transfer: 'Private Transfers',
     types: ['honeymoon', 'family'],
@@ -68,7 +68,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     alt: 'Kashmir Dal Lake shikara',
     badge: '❄️ Winter Special',
     badgeTone: 'blue',
-    hotel: 'Hotel (3-Star)',
+    hotel: 'Hotel (3‑Star)',
     meals: 'Breakfast (5)',
     transfer: 'Private Transfers',
     types: ['honeymoon', 'adventure'],
@@ -98,7 +98,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     alt: 'Goa sunset beach',
     badge: '🌴 Beach Escape',
     badgeTone: 'sand',
-    hotel: 'Hotel (3-Star)',
+    hotel: 'Hotel (3‑Star)',
     meals: 'Breakfast (3)',
     transfer: 'Private Transfers',
     types: ['honeymoon', 'budget', 'group'],
@@ -154,7 +154,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     alt: 'Himachal Pradesh mountains',
     badge: '⛰️ Mountain Holiday',
     badgeTone: 'amber',
-    hotel: 'Hotel (3-Star)',
+    hotel: 'Hotel (3‑Star)',
     meals: 'Breakfast (5)',
     transfer: 'Private Transfers',
     types: ['adventure', 'family'],
@@ -184,7 +184,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     alt: 'Rajasthan Royal palace',
     badge: '🏰 Royal Heritage',
     badgeTone: 'sand',
-    hotel: 'Hotel (3-Star)',
+    hotel: 'Hotel (3‑Star)',
     meals: 'Breakfast (5)',
     transfer: 'Private Transfers',
     types: ['family', 'group', 'pilgrimage'],
@@ -214,7 +214,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     alt: 'Ooty rolling green tea estates',
     badge: '🌿 Hill Station Escape',
     badgeTone: 'green',
-    hotel: 'Hotel (3-Star)',
+    hotel: 'Hotel (3‑Star)',
     meals: 'Breakfast (4)',
     transfer: 'Private Transfers',
     types: ['family', 'budget'],
@@ -511,6 +511,30 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
 
 export function findHolidayPackage(id: string | null): HolidayPackage | undefined {
   return HOLIDAY_PACKAGES.find((item) => item.id === id);
+}
+
+const DESTINATION_IDS: Record<string, string> = {
+  Kerala: 'kerala',
+  Kashmir: 'kashmir',
+  Goa: 'goa',
+  'Andaman Island': 'andaman',
+  'Himachal Pradesh': 'himachal',
+  'Rajasthan Royal': 'rajasthan',
+  'Ooty & Coorg': 'ooty',
+  Dubai: 'dubai',
+  Thailand: 'thailand',
+  'Singapore & Malaysia': 'singapore',
+  Bali: 'bali',
+  Vietnam: 'vietnam',
+  Maldives: 'maldives',
+  Mauritius: 'mauritius',
+  'Azerbaijan & Georgia': 'azerbaijan',
+  'Sri Lanka': 'srilanka',
+};
+
+export function packageIdForDestination(name: string): string | undefined {
+  const id = DESTINATION_IDS[name.trim()];
+  return id && findHolidayPackage(id) ? id : undefined;
 }
 
 /** Offer price plus the struck-through original used on cards and package details. */

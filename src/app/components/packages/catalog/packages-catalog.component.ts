@@ -49,16 +49,6 @@ export class PackagesCatalogComponent {
     return list;
   });
 
-  readonly splitLayout = computed(() => this.trip() === 'all' && this.sort() === 'recommended');
-
-  readonly internationalGrid = computed(
-    () => this.packageScope.region() === 'International' && this.splitLayout(),
-  );
-
-  readonly primary = computed(() => (this.splitLayout() ? this.visible().slice(0, 4) : this.visible()));
-
-  readonly secondary = computed(() => (this.splitLayout() ? this.visible().slice(4) : []));
-
   duration(item: HolidayPackage): string {
     return `${item.nights} Nights / ${item.days} Days`;
   }
@@ -84,7 +74,18 @@ export class PackagesCatalogComponent {
   }
 
   enquire(item: HolidayPackage): void {
-    const text = `Hi, I want to enquire about the ${item.title} package (${this.duration(item)}, from ${this.price(item.price)} per person).`;
+    const text = [
+      'Dear Novaris Travel,',
+      '',
+      `I would like to enquire about the *${item.title}* package.`,
+      '',
+      `*Duration:* ${this.duration(item)}`,
+      `*Fare:* ${this.price(item.price)} per person`,
+      '',
+      'Kindly share the available dates and the inclusions.',
+      '',
+      'With kind regards',
+    ].join('\n');
     window.open(`https://wa.me/919600089904?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 }

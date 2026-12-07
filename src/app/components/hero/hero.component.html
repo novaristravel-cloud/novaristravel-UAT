@@ -218,7 +218,7 @@
         @if (calendarOpen()) {
           <div class="calendar" (click)="$event.stopPropagation()">
             <div class="calendar-head">
-              <button type="button" (click)="shiftMonth($event, -1)" aria-label="Previous month">‹</button>
+              <button type="button" (click)="shiftMonth($event, -1)" [disabled]="!canShowPreviousMonth" aria-label="Previous month">‹</button>
               <span>{{ monthLabel }}</span>
               <button type="button" (click)="shiftMonth($event, 1)" aria-label="Next month">›</button>
             </div>
@@ -231,7 +231,8 @@
               @for (cell of calendarCells; track cell.iso) {
                 <button
                   type="button"
-                  [class]="'day ' + (cell.inMonth ? '' : 'out ') + rangeClass(cell.iso)"
+                  [disabled]="cell.past"
+                  [class]="'day ' + (cell.inMonth ? '' : 'out ') + (cell.past ? 'is-past ' : '') + rangeClass(cell.iso)"
                   (click)="selectCalendarDate($event, cell.iso)"
                 >
                   {{ cell.day }}
@@ -251,7 +252,7 @@
           </svg>
           <span class="field-copy">
             <span class="field-label">Travellers</span>
-            <span class="menu-value">{{ travellerDisplay }}</span>
+            <span class="menu-value count-value">{{ travellerDisplay }}</span>
           </span>
           <svg class="menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 9l6 6 6-6"></path>

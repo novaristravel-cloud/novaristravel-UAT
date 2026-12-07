@@ -1,7 +1,9 @@
 import { Component, HostListener, Input, OnInit, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TravelApiService } from '../../core/services/travel-api.service';
+import { packageIdForDestination } from '../packages/data/holiday-packages';
 import { PackageScopeService } from '../packages/data/package-scope.service';
 import { HERO_MEDIA } from '../../shared/data';
 
@@ -19,6 +21,7 @@ export class HeroComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly travelApi = inject(TravelApiService);
   private readonly packageScope = inject(PackageScopeService);
+  private readonly router = inject(Router);
 
   readonly searchMessage = signal<string | null>(null);
   readonly heroMedia = toSignal(this.travelApi.getHeroMedia(), { initialValue: HERO_MEDIA });
@@ -157,6 +160,13 @@ export class HeroComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    const today = this.todayIso();
+    if (this.searchForm.controls.dateFrom.value < today) {
+      this.searchForm.controls.dateFrom.setValue(today);
+    }
+    if (this.searchForm.controls.dateTo.value < this.searchForm.controls.dateFrom.value) {
+      this.searchForm.controls.dateTo.setValue(this.searchForm.controls.dateFrom.value);
+    }
     if (this.embedded) {
       const type = this.searchForm.controls.packageType.value;
       this.packageScope.region.set(type === 'International' ? 'International' : 'Domestic');
@@ -181,21 +191,36 @@ export class HeroComponent implements OnInit {
     );
   }
 
-  get calendarCells(): { iso: string; day: number; inMonth: boolean }[] {
+  get canShowPreviousMonth(): boolean {
+    const today = new Date();
+    return this.viewYear() > today.getFullYear() || this.viewMonth() > today.getMonth();
+  }
+
+  get calendarCells(): { iso: string; day: number; inMonth: boolean; past: boolean }[] {
     const first = new Date(this.viewYear(), this.viewMonth(), 1);
     const start = new Date(first);
     start.setDate(1 - first.getDay());
+    const today = this.todayIso();
     return Array.from({ length: 42 }, (_, index) => {
       const date = new Date(start);
       date.setDate(start.getDate() + index);
       const month = String(date.getMonth() + 1).padStart(2, '0');
       const day = String(date.getDate()).padStart(2, '0');
+      const iso = `${date.getFullYear()}-${month}-${day}`;
       return {
-        iso: `${date.getFullYear()}-${month}-${day}`,
+        iso,
         day: date.getDate(),
         inMonth: date.getMonth() === this.viewMonth(),
+        past: iso < today,
       };
     });
+  }
+
+  private todayIso(): string {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${now.getFullYear()}-${month}-${day}`;
   }
 
   @HostListener('document:click')
@@ -296,6 +321,9 @@ export class HeroComponent implements OnInit {
 
   shiftMonth(event: Event, amount: number): void {
     event.stopPropagation();
+    if (amount < 0 && !this.canShowPreviousMonth) {
+      return;
+    }
     const next = new Date(this.viewYear(), this.viewMonth() + amount, 1);
     this.viewYear.set(next.getFullYear());
     this.viewMonth.set(next.getMonth());
@@ -303,6 +331,9 @@ export class HeroComponent implements OnInit {
 
   selectCalendarDate(event: Event, iso: string): void {
     event.stopPropagation();
+    if (iso < this.todayIso()) {
+      return;
+    }
     if (!this.rangeStart) {
       this.rangeStart = iso;
       this.searchForm.controls.dateFrom.setValue(iso);
@@ -349,15 +380,13 @@ export class HeroComponent implements OnInit {
 
   onSearch(): void {
     const value = this.searchForm.getRawValue();
-    this.searchMessage.set(null);
-    this.travelApi
-      .searchTrips({
-        destination: value.destination,
-        travelDate: `${value.dateFrom} – ${value.dateTo}`,
-        travellers: this.travellerDisplay,
-      })
-      .subscribe((result) => {
-        this.searchMessage.set(result.message ?? 'Search completed.');
-      });
+    const queryParams = {
+      type: value.packageType,
+      from: value.dateFrom,
+      to: value.dateTo,
+      travellers: this.travellerDisplay,
+    };
+    const id = packageIdForDestination(value.destination);
+    void this.router.navigate(id ? ['/packages', id] : ['/packages'], { queryParams });
   }
 }
