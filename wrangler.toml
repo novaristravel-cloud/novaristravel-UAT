@@ -1,0 +1,8 @@
+name = "novaristravel-uat"
+compatibility_date = "2026-12-24"
+
+# Cloudflare Workers static assets with SPA fallback:
+# refresh / deep links (e.g. /packages/kerala) serve index.html instead of a blank page.
+[assets]
+directory = "./dist/scrivner/browser"
+not_found_handling = "single-page-application"
