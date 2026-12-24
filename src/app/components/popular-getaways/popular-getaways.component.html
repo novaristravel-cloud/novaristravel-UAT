@@ -19,14 +19,14 @@
     <div class="viewport" #viewport>
       <div #track class="track" [class.no-transition]="!animate" [style.transform]="'translateX(-' + offset + 'px)'">
         @for (place of slides; track $index) {
-          <article class="card" [class.is-center]="isCenter($index)" data-purpose="destination-card">
-            <img [src]="place.image" [alt]="place.name" [class.is-cover]="place.cover" />
+          <a class="card" [class.is-center]="isCenter($index)" data-purpose="destination-card" [routerLink]="['/packages', place.id]" [attr.aria-label]="place.name + ' holiday packages from ₹' + place.from">
+            <img [src]="place.image" [alt]="place.name + ' holiday destination'" [class.is-cover]="place.cover" loading="lazy" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
             <span class="card-veil" aria-hidden="true"></span>
             <span class="card-shade"></span>
             <span class="card-meta">
-              <span class="card-name">{{ place.name }}</span>
+              <span class="card-name">{{ place.name }}</span><span class="card-from">From ₹{{ place.from.toLocaleString('en-IN') }} per person</span>
             </span>
-          </article>
+          </a>
         }
       </div>
     </div>

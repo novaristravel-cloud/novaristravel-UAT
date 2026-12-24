@@ -71,7 +71,7 @@
         </svg>
       </a>
 
-      <a href="#contact" class="enquire-btn">
+      <a routerLink="/contact" fragment="enquiry-form" class="enquire-btn">
         <span>Enquire Now</span>
         <svg class="enquire-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
           <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -121,7 +121,7 @@
           }
         }
         <a href="https://wa.me/919600089904" target="_blank" rel="noopener" (click)="closeMenu()">WhatsApp</a>
-        <a href="#contact" class="mobile-enquire" (click)="closeMenu()">
+        <a routerLink="/contact" fragment="enquiry-form" class="mobile-enquire" (click)="closeMenu()">
           Enquire Now
           <svg lucideArrowRight [size]="14"></svg>
         </a>

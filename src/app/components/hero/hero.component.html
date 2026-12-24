@@ -27,6 +27,7 @@
     <ul class="services">
       @for (item of services; track item.label) {
         <li>
+          <button type="button" class="service-chip" (click)="openService(item.icon)" [attr.aria-label]="item.label.replace('\\n', ' ') + ' — enquire'">
           <span class="service-icon">
             <svg viewBox="0 0 32 32" aria-hidden="true">
               @switch (item.icon) {
@@ -65,6 +66,7 @@
             </svg>
           </span>
           <span class="service-label">{{ item.label }}</span>
+          </button>
         </li>
       }
     </ul>

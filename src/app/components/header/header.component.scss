@@ -523,7 +523,10 @@
   }
 }
 
-.mobile-enquire {
+.mobile-nav-inner a.mobile-enquire {
+  background: linear-gradient(90deg, #f7d468 0%, #e2a72b 100%) !important;
+  color: #350811 !important;
+  text-decoration: none;
   display: inline-flex !important;
   align-items: center;
   justify-content: center;

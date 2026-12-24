@@ -1,8 +1,10 @@
 import { Component, ElementRef, HostListener, OnDestroy, ViewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-popular-getaways',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './popular-getaways.component.html',
   styleUrl: './popular-getaways.component.scss',
 })
@@ -11,11 +13,11 @@ export class PopularGetawaysComponent implements OnDestroy {
   @ViewChild('track') track?: ElementRef<HTMLElement>;
 
   readonly destinations = [
-    { name: 'Dubai', image: '/assets/destinations/dubai.png' },
-    { name: 'Singapore', image: '/assets/destinations/singapore.png' },
-    { name: 'Thailand', image: '/assets/destinations/thailand.jpg', cover: true },
-    { name: 'Bali', image: '/assets/destinations/bali.png' },
-    { name: 'Maldives', image: '/assets/destinations/maldives.png' },
+    { name: 'Dubai', image: '/assets/packages/international/dubai.jpg', id: 'dubai', from: 49999 },
+    { name: 'Singapore', image: '/assets/packages/international/singapore.jpg', id: 'singapore', from: 59999 },
+    { name: 'Thailand', image: '/assets/destinations/thailand.jpg', id: 'thailand', from: 39999, cover: true },
+    { name: 'Bali', image: '/assets/packages/international/bali.jpg', id: 'bali', from: 49999 },
+    { name: 'Maldives', image: '/assets/packages/international/maldives.jpg', id: 'maldives', from: 59999 },
   ];
 
   index = 0;

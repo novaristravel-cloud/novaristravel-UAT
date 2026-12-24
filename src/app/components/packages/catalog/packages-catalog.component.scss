@@ -443,3 +443,5 @@ h3 {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.pkg-search{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem}.pkg-search input{padding:.55rem .8rem;border:1px solid #d8c9a3;border-radius:999px;min-width:12rem}.result-count{margin:.5rem 0;font-weight:600}

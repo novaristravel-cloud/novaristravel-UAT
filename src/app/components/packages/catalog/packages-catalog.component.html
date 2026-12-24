@@ -1,6 +1,6 @@
 <section class="catalog">
   <div class="filters">
-    <button type="button" class="filters-btn">
+    <button type="button" class="filters-btn" (click)="filtersOpen.set(!filtersOpen())" [attr.aria-expanded]="filtersOpen()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M4 6h16M4 12h10M4 18h16"></path>
         <circle cx="8" cy="12" r="2"></circle>
@@ -8,6 +8,7 @@
       Filters
     </button>
 
+    @if (filtersOpen()) {
     <div class="trip-types">
       <span class="trip-label">Trip Type:</span>
       @for (type of tripTypes; track type.id) {
@@ -17,6 +18,11 @@
       }
     </div>
 
+    }
+    <label class="pkg-search">Search packages
+      <input type="search" placeholder="e.g. Kerala, Dubai" [value]="query()" (input)="query.set($any($event.target).value)" aria-label="Search packages" />
+    </label>
+    <button type="button" class="pill reset" (click)="resetFilters()">Reset filters</button>
     <label class="sort">
       Sort By:
       <select [value]="sort()" (change)="sort.set($any($event.target).value)">
@@ -28,8 +34,9 @@
     </label>
   </div>
 
+  <p class="result-count" role="status">{{ visible().length }} package(s) found</p>
   @if (visible().length === 0) {
-    <p class="empty">No packages match this trip type.</p>
+    <p class="empty">No packages match. <button type="button" class="pill" (click)="resetFilters()">Reset filters</button></p>
   } @else {
     <div class="cards">
       @for (item of visible(); track item.id) {
@@ -42,7 +49,7 @@
 <ng-template #card let-item>
   <article class="card">
     <div class="photo">
-      <img [src]="item.image" [alt]="item.alt" />
+      <img [src]="item.image" [alt]="item.alt" loading="lazy" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
       <span class="badge" [attr.data-tone]="item.badgeTone">{{ item.badge }}</span>
       <button
         type="button"

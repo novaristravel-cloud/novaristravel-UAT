@@ -1,0 +1,40 @@
+# Novaris Travel
+
+> Novaris Travel is a travel consultancy in Kilpauk, Chennai, Tamil Nadu 600010, India, offering curated domestic and international holiday packages.
+
+## Contact
+- Phone / WhatsApp: +91 96000 89904, +91 96000 89905
+- Email: support@novaristravel.com
+- Hours: Monday–Saturday, 10am–7pm IST
+- Address: Kilpauk, Chennai, Tamil Nadu 600010, India
+
+## Key pages
+- Home: https://novaristravel-uat.novaristravels.workers.dev/
+- Holiday packages: https://novaristravel-uat.novaristravels.workers.dev/packages
+- FAQs (booking, inclusions, payment, cancellation): https://novaristravel-uat.novaristravels.workers.dev/faq
+- Contact / enquiry: https://novaristravel-uat.novaristravels.workers.dev/contact
+- About: https://novaristravel-uat.novaristravels.workers.dev/about
+- Cancellation policy: https://novaristravel-uat.novaristravels.workers.dev/cancellation
+
+## Packages (starting-from, per person, twin sharing)
+- Kerala: https://novaristravel-uat.novaristravels.workers.dev/packages/kerala
+- Kashmir: https://novaristravel-uat.novaristravels.workers.dev/packages/kashmir
+- Goa: https://novaristravel-uat.novaristravels.workers.dev/packages/goa
+- Andaman: https://novaristravel-uat.novaristravels.workers.dev/packages/andaman
+- Himachal: https://novaristravel-uat.novaristravels.workers.dev/packages/himachal
+- Rajasthan: https://novaristravel-uat.novaristravels.workers.dev/packages/rajasthan
+- Ooty: https://novaristravel-uat.novaristravels.workers.dev/packages/ooty
+- Dubai: https://novaristravel-uat.novaristravels.workers.dev/packages/dubai
+- Thailand: https://novaristravel-uat.novaristravels.workers.dev/packages/thailand
+- Singapore: https://novaristravel-uat.novaristravels.workers.dev/packages/singapore
+- Bali: https://novaristravel-uat.novaristravels.workers.dev/packages/bali
+- Vietnam: https://novaristravel-uat.novaristravels.workers.dev/packages/vietnam
+- Maldives: https://novaristravel-uat.novaristravels.workers.dev/packages/maldives
+- Mauritius: https://novaristravel-uat.novaristravels.workers.dev/packages/mauritius
+- Azerbaijan: https://novaristravel-uat.novaristravels.workers.dev/packages/azerbaijan
+- Srilanka: https://novaristravel-uat.novaristravels.workers.dev/packages/srilanka
+
+## Notes
+- Prices are starting-from per person; final quote confirms inclusions, exclusions, GST/taxes and availability before payment.
+- Flights are excluded unless the final quote explicitly includes them.
+- Enquiries open in WhatsApp to +91 96000 89904.

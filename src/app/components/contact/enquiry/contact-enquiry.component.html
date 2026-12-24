@@ -93,7 +93,7 @@
         </label>
 
         <fieldset class="field type-field">
-          <legend class="field-label">Travel Type <span class="req">*</span></legend>
+          <legend class="field-label">Travel Type</legend>
           <div class="choices">
             <label class="choice">
               <input type="radio" formControlName="travelType" value="Domestic" />
@@ -168,7 +168,7 @@
         </label>
 
         <div class="field menu-field" [class.is-open]="openMenu() === 'month'" [class.is-invalid]="invalid('travelMonth')">
-          <span class="field-label">Travel Month <span class="req">*</span></span>
+          <span class="field-label">Travel Month</span>
           <span class="control">
             <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
             <button type="button" class="menu-trigger" [class.is-placeholder]="!form.controls.travelMonth.value" (click)="toggleMenu($event, 'month')" [attr.aria-expanded]="openMenu() === 'month'" aria-haspopup="listbox">
@@ -202,7 +202,7 @@
         </div>
 
         <label class="field" [class.is-invalid]="invalid('departureCity')">
-          <span class="field-label">Departure City <span class="req">*</span></span>
+          <span class="field-label">Departure City</span>
           <span class="control">
             <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
             <input type="text" formControlName="departureCity" placeholder="Enter departure city" />
@@ -210,7 +210,7 @@
         </label>
 
         <div class="field menu-field" [class.is-open]="openMenu() === 'travellers'" [class.is-invalid]="invalid('travellers')">
-          <span class="field-label">Number of Travellers <span class="req">*</span></span>
+          <span class="field-label">Number of Travellers</span>
           <span class="control">
             <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
             <button type="button" class="menu-trigger" [class.is-placeholder]="!form.controls.travellers.value" (click)="toggleMenu($event, 'travellers')" [attr.aria-expanded]="openMenu() === 'travellers'" aria-haspopup="listbox">

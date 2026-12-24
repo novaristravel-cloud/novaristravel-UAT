@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HOLIDAY_PACKAGES, HolidayPackage, packageOffer } from '../data/holiday-packages';
 import { PackageScopeService } from '../data/package-scope.service';
@@ -29,14 +29,30 @@ export class PackagesCatalogComponent {
   readonly packages: HolidayPackage[] = HOLIDAY_PACKAGES;
 
   readonly trip = signal('all');
+  readonly query = signal('');
+  readonly filtersOpen = signal(true);
+
+  constructor() {
+    let first = true;
+    effect(() => {
+      this.packageScope.region();
+      if (first) { first = false; return; }
+      this.trip.set('all');
+      this.query.set('');
+    });
+  }
+
+  resetFilters(): void { this.trip.set('all'); this.query.set(''); this.sort.set('recommended'); }
   readonly sort = signal('recommended');
   readonly saved = signal<string[]>([]);
 
   readonly visible = computed(() => {
     const trip = this.trip();
     const region = this.packageScope.region() === 'International' ? 'international' : 'domestic';
+    const q = this.query().trim().toLowerCase();
     let list = this.packages.filter(
-      (item) => (item.region ?? 'domestic') === region && (trip === 'all' || item.types.includes(trip)),
+      (item) => (item.region ?? 'domestic') === region && (trip === 'all' || item.types.includes(trip))
+        && (!q || `${item.title} ${item.places} ${item.location}`.toLowerCase().includes(q)),
     );
     const sort = this.sort();
     if (sort === 'price-asc') {

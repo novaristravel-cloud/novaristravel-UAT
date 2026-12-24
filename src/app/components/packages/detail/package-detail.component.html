@@ -1,6 +1,6 @@
 @if (item(); as pkg) {
   <section class="hero">
-    <img [src]="heroImage()" alt="Kerala Backwaters Luxury Houseboat" />
+    <img [src]="heroImage()" [alt]="pkg.alt" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -219,6 +219,8 @@
                 <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg> Package:</dt><dd>{{ searchTrip()?.type }}</dd></div>
               }
             </dl>
+            <p class="total-line">Estimated total for {{ adults() }} adult(s){{ children() ? ' + ' + children() + ' child(ren)' : '' }}@if (addonTotal()) { incl. add-ons {{ money(addonTotal()) }} }: <strong>{{ money(totalEstimate()) }}</strong></p>
+            <p class="tax-note">Starting-from price per person on twin sharing. GST/taxes as applicable are confirmed in your final quote before payment.</p>
             <div class="price-actions">
               <button type="button" class="book" (click)="bookPackage()">Book This Package <span>→</span></button>
               <p class="or">or</p>
@@ -261,6 +263,8 @@
                 <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg> Package:</dt><dd>{{ searchTrip()?.type }}</dd></div>
               }
             </dl>
+            <p class="total-line">Estimated total for {{ adults() }} adult(s){{ children() ? ' + ' + children() + ' child(ren)' : '' }}@if (addonTotal()) { incl. add-ons {{ money(addonTotal()) }} }: <strong>{{ money(totalEstimate()) }}</strong></p>
+            <p class="tax-note">Starting-from price per person on twin sharing. GST/taxes as applicable are confirmed in your final quote before payment.</p>
             <div class="price-actions">
               <button type="button" class="book" (click)="bookPackage()">Book This Package <span>→</span></button>
               <p class="or">or</p>
@@ -273,15 +277,15 @@
           <ul>
             <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><b>Curated Premium Packages</b><small>Handpicked private stays inspected for perfection.</small></span></li>
             <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><b>Transparent Pricing</b><small>Guaranteed no hidden tolls, taxes, or surcharges.</small></span></li>
-            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><b>Expert Travel Concierge</b><small>Dedicated 24/7 personal manager during travel.</small></span></li>
+            <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><b>Expert Travel Concierge</b><small>Personal manager support during travel (office hours Mon–Sat, 10am–7pm IST; on-trip assistance as confirmed in your itinerary).</small></span></li>
             <li><span class="tick-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><b>Memorable Experiences</b><small>Private access to secluded lagoons and local heritage.</small></span></li>
           </ul>
         </div>
         <div class="shot-card">
           <span>Captured By Explorers</span>
           <div class="mini-polaroids">
-            <figure><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz_tI_qb-SgeluBykazDOwcII2jdNcuHuQ5LCEfu2kWU9uGjl_PVdjz25EiKXIY5OjCZfnJ-JmzDcBO9N8UkAD0qC48X-55xfqJ4kEeQrI_clK0uog7E2rlXTk7gCoJ80RytwxjVrcmXVse1QUOdmuojYbaAvcttUPcHfCjUM-fLI3eAtlcImie1tfERvLzVRrO3IbKDrJIec4amFp0GWZWhLSDdeRkErdUwRRlu0" alt="Cochin heritage" /><figcaption>Cochin Heritage</figcaption></figure>
-            <figure class="is-front"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGlmaUvEGtwCc9R_j8HQKL6YvVbdHT9Dg7jX8388xfMT0apYHYSkqW9J2pQBRgRgdGYKwgp96YvT3avEyngtXvUfelSKGZ7wfqtxEWCvFsAbyxELBtZcNAcgGQ3z8HB9zu0zTGetrSAN5Egcg38aNp5zTXFtgVCfq67136FwQgSbBW_-vY7L951uaE8pcSWT8tBQlmo5Uqd8WQlJeEj8GGNZLZydRjOltcDu9ERWs" alt="Kerala houseboat" /><figcaption>Kerala Houseboat Experience</figcaption></figure>
+            <figure><img src="/assets/dest-kerala.jpg" alt="Cochin heritage and Kerala backwaters" loading="lazy" /><figcaption>Cochin Heritage</figcaption></figure>
+            <figure class="is-front"><img src="/assets/packages/kerala.jpg" alt="Kerala houseboat on the backwaters" loading="lazy" /><figcaption>Kerala Houseboat Experience</figcaption></figure>
           </div>
           <p>Over 1,200+ discerning travelers hosted since 2021.</p>
         </div>
@@ -327,7 +331,7 @@
       </div>
       <div class="trust-item">
         <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path><path d="M12 8v4"></path><circle cx="12" cy="15" r="0.5" fill="currentColor"></circle></svg></span>
-        <div><strong>24/7 Travel Support</strong><small>Dedicated Concierge</small></div>
+        <div><strong>Travel Support</strong><small>Mon–Sat, 10am–7pm IST</small></div>
       </div>
       <div class="trust-item">
         <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"></path><circle cx="12" cy="12" r="4"></circle></svg></span>
@@ -377,8 +381,8 @@
                 <div class="count"><span>Adults (12+ yrs)</span><span><button type="button" (click)="changeCount('adults', -1)">-</button>{{ adults() }}<button type="button" (click)="changeCount('adults', 1)">+</button></span></div>
                 <div class="count"><span>Children (&lt;12)</span><span><button type="button" (click)="changeCount('children', -1)">-</button>{{ children() }}<button type="button" (click)="changeCount('children', 1)">+</button></span></div>
               </div>
-              <p>Estimated Total ({{ adults() }} Adults{{ children() ? ' + ' + children() + ' Child' : '' }} × {{ money(priceAmount()) }}) <b>{{ money(estimate()) }}</b></p>
-              <small>* All taxes, luxury cruise permits &amp; chauffeur transfers included. No hidden charges.</small>
+              <p>Estimated Total ({{ adults() }} Adults{{ children() ? ' + ' + children() + ' Child' : '' }} × {{ money(priceAmount()) }}@if (addonTotal()) { + add-ons {{ money(addonTotal()) }} }) <b>{{ money(totalEstimate()) }}</b></p>
+              <small>* GST/taxes as applicable are confirmed in the final quote before payment. No hidden charges beyond the quote.</small>
             </div>
             <label>Special Requests or Customizations
               <textarea rows="2" [value]="notes()" (input)="notes.set($any($event.target).value)" placeholder="E.g., Honeymoon candlelit dinner, vegetarian meal preferences, airport pickup timing..."></textarea>

@@ -12,7 +12,7 @@
 
   <div class="banner-inner">
     <h1>Holiday Packages</h1>
-    <p class="lead">Explore India's Most Loved Destinations</p>
+    <p class="lead">{{ scope.region() === 'International' ? 'Handpicked Holidays Across the World' : "Explore India's Most Loved Destinations" }}</p>
 
     <ul class="features">
       @for (item of features; track item.label) {

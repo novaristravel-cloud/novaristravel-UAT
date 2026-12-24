@@ -1191,3 +1191,7 @@
   margin: 2.15rem auto 0;
   transform: none;
 }
+
+.service-chip{background:none;border:0;cursor:pointer;color:inherit;display:flex;flex-direction:column;align-items:center;gap:.35rem;font:inherit}
+.menu-panel{z-index:60;max-height:min(60dvh,26rem);overflow:auto}
+@media (max-width:767px){.menu-panel{position:fixed;left:1rem;right:1rem;top:auto;bottom:6.4rem;width:auto;max-height:55dvh}.menu-panel.is-travellers{width:auto;right:1rem}}

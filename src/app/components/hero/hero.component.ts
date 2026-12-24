@@ -243,6 +243,7 @@ export class HeroComponent implements OnInit {
     this.rangeStart = null;
     if (next === 'destination') {
       this.destinationQuery.set('');
+      (event.currentTarget as HTMLElement)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
     if (next === 'travellers') {
       this.travellerQuery.set('');
@@ -376,6 +377,14 @@ export class HeroComponent implements OnInit {
       month: 'short',
       year: 'numeric',
     }).format(new Date(year, month - 1, day));
+  }
+
+  openService(icon: string): void {
+    if (icon === 'holiday' || icon === 'honeymoon') {
+      void this.router.navigate(['/packages']);
+    } else {
+      void this.router.navigate(['/contact'], { fragment: 'enquiry-form' });
+    }
   }
 
   onSearch(): void {

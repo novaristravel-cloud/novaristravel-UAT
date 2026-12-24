@@ -4,14 +4,10 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { combineLatest } from 'rxjs';
 import { HolidayPackage, findHolidayPackage, packageOffer } from '../data/holiday-packages';
 
-const HERO =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuAl1m9gJgm73F2OWDXbY4fxJSHT0NXZ1lWBKIZvmYYdSid21Tjopk3tA_g7GYu-loAnJ_cWRT0UpVI-aWNumFntOxmUaDPB0sGOyXyXJb9KdSQhtr25tqamR-oEvf8gfXaZ-AGP7rhSpfQKph1nPO_BvIP5SiaJ-RzHllCRo0bkYCb7emsfQsVWGTTEFgNRtAFQQegrmLq8yqB7Izz16hZjTyGT5sFQilJvlXwg3Ik';
-const VIDEO =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuAlUkRqw2iOXnk0ttM2delp0kX1Jdds5dOhHybmzgbQDqDLkrO6haAbv4OiLkVZhIKqwEXTu8uzNVRF2sPVbnmBtzQ3V67RyJCDMiwrtMh-RBN-RGcCWIOT4B1OkNS7vtOAsnthljRbYLScOk2gKvhpyY-axMv5BsDgW7yOmvJigGDMs0-NVS2XW4v2F-9GZjOyVAlVGFHPgIb3FqhJwdGCXgsP-cQ1RfzSbCGlGRE';
-const PALM =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuD7v2sQABhH8udlQDZbb2biiHBQ10GH1U2KjN8Tb6SBUtNBBCsIgwk6rpoyN-KmfPwNPPSZudv8UoGb7SWndUpMBs87wCYZ3-BTX5JHSOjhAnyTJl_6vgbJo8Qxf6VmMCkRLJO8qR9oN9PhZFO9NHsrLMG78UYnFkEmTL2Ms3kxK2qcQhBP3zg4vmnAQorowC56IGhjJVgy_aMsRhS1_Jh90tT6QCisExGer3BlPo0';
-const BOAT =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuB58o2rI-BtiB6gcBZQeaFBD8U0HZDo8VVY6E1LmJg_BPJE2LHdSbtkSCuxXBBmj76bAlW8oL1vPjt3WmPNGHXl7Q2yJvepyLDLtVhLfuxXMG_O72yU38hTqcPQvenyRTS4dQh_8lhODh1_PZbayrcoK6aMpFHIoYHfHiY_K-AJofSYguihV_5uZfh-g055QHjoaI1aWyF3JYzEXMzSElSyghhVMFy5h7XwsQTojMY';
+const HERO = '/assets/packages/kerala.jpg';
+const VIDEO = '/assets/dest-kerala.jpg';
+const PALM = '/assets/dest-maldives.jpg';
+const BOAT = '/assets/packages/kerala.jpg';
 
 interface JourneyDay {
   title: string;
@@ -143,32 +139,32 @@ export class PackageDetailComponent {
   readonly suggestions = [
     {
       title: 'Maldives Getaway',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDTmKo1kZLPd3rxt0Qj-B-K7aYY7UdhshbZgiWmCWMxKYHTpAchxk9ZnNTszH8izoZ9KNJRYaEQU_xjAvS5XprOEHHn1ssOeKpcLc2b_TzXAYLkPvoDx6qSLgEDyLeJ1PAnwPbox6fR8NH1YZHBWlmBINXBj5MOwLVp0vKOSVE-5DOLDdLf7q9fYTeWMhqwoNS0IxnOw3xKW9DoEMDUF_BpBeDWQV-1jJFu5WIW9uw',
+      image: '/assets/packages/international/maldives.jpg',
       alt: 'Maldives Overwater Resort',
       duration: '5 Days / 4 Nights',
       price: 59999,
     },
     {
       title: 'Dubai Escape',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCFEWHChMFRFJ3t41COgtj1ythbpILfg0gGjr1Ktr-kM7Ev3ojvri16svxBM3xZDeLSP__Q9wuQdZrzad8lL8w8YXM4WjT6u4RSWjsvHZmEhnpYvoYE_uMXzGF_Zc_G8Wx4semgaN8w0jqmi-1VEgQYdf3G8DRGOjgrWkxW8VXSCELPN1j_EO0slvnB5jTtuusCm7zSScBkCbrL8z6KSsMdxtb0aVDYMs0HU9S_JPk',
+      image: '/assets/packages/international/dubai.jpg',
       alt: 'Dubai Burj Khalifa Skyline',
-      duration: '6 Days / 5 Nights',
-      price: 64999,
+      duration: '5 Days / 4 Nights',
+      price: 49999,
     },
     {
       title: 'Kashmir Paradise',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD3DYmNh5lcBfjGjtF9iGle-FfvM9jm1i4D1_IRmaVSYEIerxfiesTTSO7GjfHC9n8Br3O4ncMV0O9Kdbl7c-g6giOeHSZ9yUOzkzdUx_Msn1LoLZMJFYpD--ztHrpSD-GVea-HEc1RX8cBh88VrNpBujVJXOZwSbuh3TW2mt29p3q7uT9H9ddRXK_zyZaq983WuEHmQjCFgWiZnBk6Z6obED-KSsn1npEKrcY60TU',
+      image: '/assets/packages/kashmir.jpg',
       alt: 'Kashmir Snow Mountain Valley',
       duration: '6 Days / 5 Nights',
-      price: 39999,
+      price: 15999,
       id: 'kashmir',
     },
     {
       title: 'Bali Bliss',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAyn-Uzt6ZVJMJ8LtIXc9sps2w4hGtsgOZF82IbS9Z7XLpwycUzK55YRY7x8tvftJqJfmdVZb5Kmxc7SPMX2rmJVr3GM_rU_rSQeKoVW6nGkaE-Nx1Zdkl7zS04wEDwZX8AR6yalDHr8Ah49DCmurvr-POPd3TO9oXreUZalq-wkz2XSRQNYuO35bHdHngKYFCLyAvwOKCdJdeogVweCrCZ8qMBn2Beyx2E87X-674',
+      image: '/assets/packages/international/bali.jpg',
       alt: 'Bali Balinese Water Temple',
-      duration: '6 Days / 5 Nights',
-      price: 69999,
+      duration: '5 Days / 4 Nights',
+      price: 49999,
     },
   ];
 
@@ -191,7 +187,9 @@ export class PackageDetailComponent {
   readonly routeStops = computed(() => (this.exact() ? KERALA_ROUTE : (this.item()?.places ?? '').split('•').map((part) => part.trim()).filter(Boolean)));
   readonly journeyBlurb = computed(() => (this.exact() ? KERALA_BLURB : this.item()?.tagline ?? ''));
   readonly addonTotal = computed(() => this.upgrades.filter((item) => this.pickedAddons().includes(item.id)).reduce((sum, item) => sum + item.price, 0));
-  readonly quotedPrice = computed(() => this.priceAmount() + this.addonTotal());
+  readonly quotedPrice = computed(() => this.priceAmount()); // add-ons are per couple/boat, not per person
+  readonly totalEstimate = computed(() => this.estimate() + this.addonTotal());
+  readonly selectedAddons = computed(() => this.upgrades.filter((item) => this.pickedAddons().includes(item.id)));
   readonly journey = computed<JourneyDay[]>(() => {
     if (this.exact()) {
       return KERALA_DAYS;
@@ -246,15 +244,7 @@ export class PackageDetailComponent {
   }
 
   stayLength(item: HolidayPackage): { days: number; nights: number } {
-    const trip = this.searchTrip();
-    if (trip?.from && trip.to) {
-      const start = this.utcDay(trip.from);
-      const end = this.utcDay(trip.to);
-      if (start !== null && end !== null && end >= start) {
-        const nights = Math.round((end - start) / 86400000);
-        return { days: nights + 1, nights };
-      }
-    }
+    // Package duration is fixed; the searched date window is a travel window, not the duration.
     return { days: item.days, nights: item.nights };
   }
 
@@ -347,6 +337,9 @@ export class PackageDetailComponent {
       pkg ? `*Travel dates:* ${this.travelDateLabel(pkg)}` : '',
       pkg ? `*Travellers:* ${this.travellerLabel(pkg)}` : '',
       pkg ? `*Duration:* ${this.duration(pkg)}` : '',
+      ...this.selectedAddons().map((a) => `*Add-on:* ${a.title} — ${this.money(a.price)} (${a.unit})`),
+      `*Estimated total:* ${this.money(this.totalEstimate())} for ${this.adults()} adult(s)${this.children() ? ` + ${this.children()} child(ren)` : ''} (incl. selected add-ons; GST/taxes as applicable will be confirmed in the quote)`,
+      '*Note:* Prices are starting-from per person on twin sharing; final quote confirms taxes and availability.',
     ].filter(Boolean);
     const lines = [
       'Dear Novaris Travel,',
