@@ -1,11 +1,10 @@
 import { Component, inject, OnDestroy, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { LucideArrowRight, LucideChevronDown, LucideMenu, LucideX } from '@lucide/angular';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [LucideMenu, LucideX, LucideArrowRight, LucideChevronDown, RouterLink],
+  imports: [RouterLink],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })

@@ -30,16 +30,16 @@
     <div class="hero-copy">
       <p class="eyebrow">
         <span>Plan</span>
-        <span class="eyebrow-gem" aria-hidden="true"></span>
+        <svg class="eyebrow-gem-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8c56a" d="M12 2.5 21 12l-9 9.5L3 12z"></path><path fill="#f6dd9d" d="M12 6.2 17.4 12 12 17.8 6.6 12z"></path></svg>
         <span>Explore</span>
-        <span class="eyebrow-gem" aria-hidden="true"></span>
+        <svg class="eyebrow-gem-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8c56a" d="M12 2.5 21 12l-9 9.5L3 12z"></path><path fill="#f6dd9d" d="M12 6.2 17.4 12 12 17.8 6.6 12z"></path></svg>
         <span>Travel</span>
       </p>
       <h1>
         <span class="line-serif">Discover the World with</span>
         <span class="line-script">
           Novaris Travel
-          <img src="/assets/plane.png" alt="" class="plane" />
+          <svg class="plane" viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="#e8c56a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.5 5" d="M4 40c9 1 16-2 22-8"></path><path fill="#e8c56a" stroke="#f6dd9d" stroke-width="1.4" stroke-linejoin="round" d="M43.5 5.5c.9-.4 1.9.6 1.5 1.5l-6.8 15.6c-.5 1.1-2 1.2-2.7.2l-4.2-5.9-6.9 3.2 1.5 5.1-3 1.4-4-4.8-6.3 2.9-2.2-2.4 5.7-4.4-2.2-5.6 3-1.2 3.6 3.9 6.5-4.6-2.7-6.5c-.4-1 .2-2.1 1.2-2.5l18-4.3z"></path></svg>
         </span>
       </h1>
       <p class="sub">Curated Holiday Experiences for Every Traveller</p>
@@ -53,35 +53,22 @@
             <svg viewBox="0 0 32 32" aria-hidden="true">
               @switch (item.icon) {
                 @case ('flight') {
-                  <path fill="currentColor" d="M5.2 8A3 3 0 0 1 8.2 5h15.6A3 3 0 0 1 26.8 8v16a3 3 0 0 1-3 3H8.2a3 3 0 0 1-3-3V8z"/>
-                  <path fill="#3a160e" transform="translate(16.2 17.4) rotate(32) scale(0.86) translate(-12 -12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                  <g fill="none" stroke="#f6dd9d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="26" height="15" rx="3"></rect><path d="M21.5 9v14" stroke-dasharray="2.2 2.4"></path><circle cx="21.5" cy="8.5" r="1.7" fill="#4a0e12"></circle><circle cx="21.5" cy="23.5" r="1.7" fill="#4a0e12"></circle><path fill="#e8c56a" stroke="none" transform="translate(1.6 4.6) scale(.72)" d="M16 3.2c1 0 1.8.8 1.8 1.8v4.4l6.4 3.7v2.5l-6.4-1.9v4.7l2.4 1.7v2L16 20.9l-4.2 1.2v-2l2.4-1.7v-4.7l-6.4 1.9v-2.5l6.4-3.7V5c0-1 .8-1.8 1.8-1.8z"></path><path d="M24.2 13.2h2.6M24.2 17h2.6" stroke="#e8c56a"></path></g>
                 }
                 @case ('hotel') {
-                  <path fill="currentColor" d="M5.2 11.2h5.2V19H5.2zM23.4 13.4H27V19h-3.6zM5.2 16.6h21.6V20H5.2z"/>
-                  <path fill="#3a160e" d="M11.2 12.4h6.4c.8 0 1.5.7 1.5 1.5v2.2H9.7v-2.2c0-.8.7-1.5 1.5-1.5z"/>
-                  <path fill="currentColor" d="M10 15.8h13.4v2.4H10z"/>
-                  <path fill="#3a160e" d="M7.2 20h2.2v2.6H7.2zm15.4 0h2.2v2.6h-2.2z"/>
+                  <g fill="none" stroke="#f6dd9d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 27V7.5h13V27"></path><path d="M5 27v-8h4.5M27 27v-8h-4.5M4 27h24"></path><path fill="#e8c56a" stroke="none" d="m16 2.6 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3L12.7 5l2.3-.3z"></path><path d="M13.4 27v-4.6a2.6 2.6 0 0 1 5.2 0V27"></path><circle cx="12.6" cy="12" r=".9" fill="#e8c56a" stroke="none"></circle><circle cx="16" cy="12" r=".9" fill="#e8c56a" stroke="none"></circle><circle cx="19.4" cy="12" r=".9" fill="#e8c56a" stroke="none"></circle><circle cx="12.6" cy="16.4" r=".9" fill="#e8c56a" stroke="none"></circle><circle cx="19.4" cy="16.4" r=".9" fill="#e8c56a" stroke="none"></circle></g>
                 }
                 @case ('holiday') {
-                  <path fill="currentColor" d="M4.4 16.4C5 9.2 9.6 5.2 16 5.2s11 4 11.6 11.2H4.4z"/>
-                  <path fill="none" stroke="#3a160e" stroke-width="1.4" stroke-linecap="round" d="M16 6.6v9.4M8.4 11.4 16 16M23.6 11.4 16 16"/>
-                  <path fill="#3a160e" d="M15 16.2h2v8.2c0 1.4-2 1.4-2 0v-8.2z"/>
-                  <path fill="currentColor" d="M7.2 26.2c2.4-.9 4.8-.8 7.2.2 2.2.8 4.6.8 6.8 0 2-.8 4.2-.9 6.4 0v1.5H7.2z"/>
+                  <g fill="none" stroke="#f6dd9d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24.6" cy="6.4" r="2.6" fill="#e8c56a" stroke="none"></circle><path d="M12.5 12.5V9.8a3.5 3.5 0 0 1 7 0v2.7"></path><rect x="5" y="12.5" width="22" height="14.5" rx="3"></rect><path d="M11 12.5v14.5M21 12.5v14.5"></path><path d="M16 23.4c-2.8-1.2-4.2-3.4-4.4-6.2 2.4.2 4 1.4 4.4 3.4.4-2 2-3.2 4.4-3.4-.2 2.8-1.6 5-4.4 6.2z" fill="#e8c56a" stroke="none"></path><path d="M8.5 29.6h1.6M21.9 29.6h1.6"></path></g>
                 }
                 @case ('visa') {
-                  <path fill="currentColor" d="M7.6 5.4h11.4c.7 0 1.4.3 1.9.8l4.3 4.3c.5.5.8 1.2.8 1.9v13.2a2.4 2.4 0 0 1-2.4 2.4H7.6a2.4 2.4 0 0 1-2.4-2.4V7.8a2.4 2.4 0 0 1 2.4-2.4z"/>
-                  <path fill="#3a160e" d="M19.4 5.4 26 12h-4.4a2.2 2.2 0 0 1-2.2-2.2V5.4z"/>
-                  <circle cx="15.2" cy="18.2" r="4.6" fill="#3a160e"/>
-                  <path fill="currentColor" d="M15.2 15.1l.85 1.75 1.95.25-1.42 1.35.36 1.9-1.74-.95-1.74.95.36-1.9-1.42-1.35 1.95-.25z"/>
+                  <g fill="none" stroke="#f6dd9d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="16.5" height="25" rx="2.6"></rect><path d="M11.6 3.5v25"></path><circle cx="17.6" cy="13" r="4.4"></circle><path d="M13.2 13h8.8M17.6 8.6c-2.9 2.9-2.9 5.9 0 8.8 2.9-2.9 2.9-5.9 0-8.8z"></path><path d="M14.4 21.6h5.4M14.4 24.6h3.4"></path><circle cx="24" cy="24.4" r="4.6" fill="#4a0e12" stroke="#e8c56a"></circle><path d="m21.9 24.4 1.5 1.5 2.8-3" stroke="#e8c56a"></path></g>
                 }
                 @case ('honeymoon') {
-                  <path fill="#e0b44a" d="M12.2 20.6S5.6 16.4 5.6 11.8c0-2.5 1.8-4.2 3.8-4.2 1.2 0 2.1.6 2.8 1.6.7-1 1.6-1.6 2.8-1.6 2 0 3.8 1.7 3.8 4.2 0 4.6-6.6 8.8-6.6 8.8z"/>
-                  <path fill="currentColor" d="M19.6 23.2s-6.2-4-6.2-8.2c0-2.3 1.6-4 3.5-4 1.2 0 2 .6 2.7 1.5.6-.9 1.5-1.5 2.7-1.5 1.9 0 3.5 1.7 3.5 4 0 4.2-6.2 8.2-6.2 8.2z"/>
+                  <g fill="none" stroke="#f6dd9d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="#e8c56a" stroke="none" d="M16 13.8S10.4 9.9 10.4 6.4c0-1.9 1.4-3.2 3-3.2 1 0 1.9.5 2.6 1.4.7-.9 1.6-1.4 2.6-1.4 1.6 0 3 1.3 3 3.2 0 3.5-5.6 7.4-5.6 7.4z"></path><circle cx="12.4" cy="21.4" r="6.4"></circle><circle cx="19.6" cy="21.4" r="6.4"></circle><path d="M12.4 15l-1.7-2.2h3.4z" fill="#f6dd9d" stroke="none"></path></g>
                 }
                 @case ('corporate') {
-                  <path fill="currentColor" fill-rule="evenodd" d="M7.2 11.2h4V8.6a1.5 1.5 0 0 1 1.5-1.5h6.6a1.5 1.5 0 0 1 1.5 1.5v2.6h4A2.6 2.6 0 0 1 27.4 13.8v9.4a2.6 2.6 0 0 1-2.6 2.6H7.2a2.6 2.6 0 0 1-2.6-2.6v-9.4a2.6 2.6 0 0 1 2.6-2.6zm5.6 0h6.4V8.8h-6.4v2.4z"/>
-                  <path fill="#3a160e" d="M4.6 16.2h22.8v2.2H4.6z"/>
-                  <path fill="currentColor" d="M14.2 15.5h3.6v3.6h-3.6z"/>
+                  <g fill="none" stroke="#f6dd9d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 10V8a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3v2"></path><rect x="4" y="10" width="24" height="16" rx="3"></rect><path d="M4 16.4h24"></path><path fill="#e8c56a" stroke="none" d="m16 16.4 1.7 2-1.7 6.2-1.7-6.2z"></path><path d="M7.4 22.6v-2.4M10.2 22.6v-3.8M21.8 22.6v-2.4M24.6 22.6v-4.4" stroke="#e8c56a"></path></g>
                 }
               }
             </svg>
@@ -106,7 +93,7 @@
             (click)="setPackageType('Domestic')"
           >
             @if (searchForm.controls.packageType.value === 'Domestic') {
-              <span class="plan-dot" aria-hidden="true"></span>
+              <svg class="plan-dot-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4a0e12" d="M12 3 21 12l-9 9-9-9z"></path><circle cx="12" cy="12" r="2.4" fill="#e8c56a"></circle></svg>
             }
             Domestic
           </button>
@@ -119,32 +106,24 @@
             (click)="setPackageType('International')"
           >
             @if (searchForm.controls.packageType.value === 'International') {
-              <span class="plan-dot" aria-hidden="true"></span>
+              <svg class="plan-dot-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4a0e12" d="M12 3 21 12l-9 9-9-9z"></path><circle cx="12" cy="12" r="2.4" fill="#e8c56a"></circle></svg>
             }
             International
           </button>
         </div>
       <div class="search-field menu-field">
         <button type="button" class="menu-trigger" (click)="toggleMenu($event, 'destination')" [attr.aria-expanded]="openMenu() === 'destination'" aria-haspopup="listbox">
-          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 21c-4.418-5.5-7-9.5-7-13a7 7 0 1 1 14 0c0 3.5-2.582 7.5-7 13z"></path>
-            <circle cx="12" cy="8" r="2.5"></circle>
-          </svg>
+          <span class="field-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.2S5.4 15.4 5.4 9.9a6.6 6.6 0 1 1 13.2 0C18.6 15.4 12 21.2 12 21.2z"></path><circle cx="12" cy="9.8" r="2.7" fill="#e8c56a" stroke="none"></circle><path d="M8.2 3.4c1.1-1 2.4-1.5 3.8-1.5" stroke="#e8c56a"></path></svg></span>
           <span class="field-copy">
             <span class="field-label">Where do you want to go?</span>
             <span class="menu-value">{{ searchForm.controls.destination.value || destinationHint }}</span>
           </span>
-          <svg class="menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M6 9l6 6 6-6"></path>
-          </svg>
+          <span class="chevron-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 9.5 5.5 5 5.5-5"></path></svg></span>
         </button>
         @if (openMenu() === 'destination') {
           <div class="menu-panel" (click)="$event.stopPropagation()">
             <label class="menu-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M20 20l-3.5-3.5"></path>
-              </svg>
+              <span class="search-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="6.4"></circle><path d="m15.4 15.4 5 5"></path><path d="M8.2 10.6h4.8M10.6 8.2v4.8" stroke="#e8c56a"></path></svg></span>
               <input
                 type="text"
                 [value]="destinationQuery()"
@@ -162,60 +141,58 @@
                     <span class="option-icon" aria-hidden="true">
                       @switch (destinationIcons[place]) {
                         @case ('boat') {
-                          <svg viewBox="0 0 24 24"><path d="M3 17.5c2.2 1 4.2.1 6.4-.4 2.2-.5 4.2-.3 6.4.2 2 .5 4 .8 5.8-.2"></path><path d="M4.5 14.2h15L18 17.2H6z"></path><path d="M8 14.2V9.2h8v5"></path><path d="M12 9.2V5.6M9.6 7.6h4.8"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.6h16l-1.9 3.9H6.2z"></path><path d="M7.5 15.6v-3h6.8v3M10.8 12.6V6.4M10.8 6.4l4.6 4.2h-4.6"></path><path d="M2.8 21.4c2-1.1 4-1.1 6 0s4 1.1 6 0 4-1.1 6.4 0"></path></svg>
                         }
                         @case ('mountain') {
-                          <svg viewBox="0 0 24 24"><path d="m3 19 6.2-11 3.2 4.6 2-3.2L21 19H3z"></path><path d="M9.2 8 11.2 12H7.4"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18.2" cy="5.4" r="1.9"></circle><path d="m2.6 19.6 6.8-11.4 3.4 4.8 2.4-3.4 6.2 10z"></path><path d="M7.4 12.4l1.9 1.4 1.8-1.4"></path></svg>
                         }
                         @case ('beach') {
-                          <svg viewBox="0 0 24 24"><circle cx="17" cy="6.2" r="2.1"></circle><path d="M3 14.2c1.6-1.2 3.2-1.2 4.8 0s3.2 1.2 4.8 0 3.2-1.2 4.8 0 2.8-1.1 4.6 0"></path><path d="M3 18c1.6-1.2 3.2-1.2 4.8 0s3.2 1.2 4.8 0 3.2-1.2 4.8 0 2.8-1.1 4.6 0"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.4" cy="5.8" r="2.2"></circle><path d="M12 20.6V11.4"></path><path d="M4.2 11.8c2.2-3.6 5-5.2 7.8-5.2s5.6 1.6 7.8 5.2c-2.6-1-5.2-1-7.8 0-2.6-1-5.2-1-7.8 0z"></path><path d="M3 20.8c2-1 4-1 6 0s4 1 6 0 4-1 6 0"></path></svg>
                         }
                         @case ('island') {
-                          <svg viewBox="0 0 24 24"><path d="M12 20.2V11"></path><path d="M12 11.2C9.2 8.6 6.4 8 4.4 8.6c2.2.3 4 1.5 5.2 3.2"></path><path d="M12 11.2c2.8-2.6 5.6-3.2 7.6-2.6-2.2.3-4 1.5-5.2 3.2"></path><path d="M3 17.4c2.4-1 4.8-.8 7.2.2s4.8 1.2 7.2 0 4.2-1.1 5.6-.2"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 20.4c-.2-3.4.2-6.4 1.4-9"></path><path d="M14 11.4C11.6 8.4 8.6 7.2 5.4 7.8c2.4.8 4.2 2.4 5.4 4.6M14 11.4c2-3.2 4.8-4.8 8-4.6-2.2 1-3.8 2.8-4.6 5.2M14 11.4c-.6-3.4.4-6 3-7.8"></path><circle cx="12.4" cy="12.6" r="1.1"></circle><path d="M3 20.8c2.4-1.2 4.8-1.2 7.2 0s4.8 1.2 7.2 0 3.6-1 5.6-.2"></path></svg>
                         }
                         @case ('peak') {
-                          <svg viewBox="0 0 24 24"><path d="m3.2 19.4 8.8-15.2 8.8 15.2H3.2z"></path><path d="M8.6 11.2h6.8"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 20 9-16 9 16z"></path><path d="M9.2 11.6 12 13l2.8-1.4M7.6 20l2.8-4.4M16.4 20l-2.8-4.4"></path></svg>
                         }
                         @case ('palace') {
-                          <svg viewBox="0 0 24 24"><path d="M4 20V11h16v9"></path><path d="M4 11 8 6.6 12 11l4-4.4L20 11"></path><path d="M10.2 20v-4.6h3.6V20M8 6.6V4.2M16 6.6V4.2"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.4V12h16v8.4M2.8 20.4h18.4"></path><path d="M12 4.2c2.4 1.6 3.6 3.4 3.6 5.4H8.4c0-2 1.2-3.8 3.6-5.4z"></path><path d="M12 4.2V2.6M10.2 20.4v-4.2a1.8 1.8 0 0 1 3.6 0v4.2"></path><circle cx="6.8" cy="15.4" r=".8"></circle><circle cx="17.2" cy="15.4" r=".8"></circle></svg>
                         }
                         @case ('leaf') {
-                          <svg viewBox="0 0 24 24"><path d="M12 20.2C7.2 16.2 5.4 11.4 6.6 6.2 12.2 5.6 17.2 9 20.2 14.2 16.4 15.4 13.6 17.4 12 20.2z"></path><path d="M8.4 16.2c2.2-2 4.6-3.6 8-4.8"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 4.6C12 4.8 6.4 9 5 16.2c-.3 1.6 1 3 2.6 2.8C14.8 18 19.2 12.6 19.6 4.6z"></path><path d="M5.6 18.6C8.4 13.4 12.2 9.6 17.4 6.6"></path></svg>
                         }
                         @case ('tower') {
-                          <svg viewBox="0 0 24 24"><path d="M12 2.4 14.6 7H9.4z"></path><path d="M10 7h4l1.2 11.4H8.8z"></path><path d="M7 20.2h10M11.2 10.2h1.6M11.2 13.6h1.6"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6v3M9.2 5.6h5.6l1 4H8.2z"></path><path d="M9.6 9.6h4.8l1.2 10.8H8.4z"></path><path d="M6.4 20.4h11.2M10.8 13h2.4M10.8 16.4h2.4"></path></svg>
                         }
                         @case ('city') {
-                          <svg viewBox="0 0 24 24"><path d="M3.2 20.4V10.4h4.6v10"></path><path d="M7.8 20.4V4.8h7.2v15.6"></path><path d="M15 20.4V9.2h5.8v11.2"></path><path d="M9.4 8h1.3M12.2 8h1.3M9.4 11h1.3M12.2 11h1.3M9.4 14h1.3M12.2 14h1.3"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.4V9.6h5v10.8M9 20.4V4.4h7v16M16 20.4v-8.6h4.6v8.6M2.6 20.4h18.8"></path><path d="M11.4 7.6h1.2M13.8 7.6h.8M11.4 10.8h1.2M13.8 10.8h.8M11.4 14h1.2M6.2 12.6h1M17.8 14.6h1"></path></svg>
                         }
                         @case ('temple') {
-                          <svg viewBox="0 0 24 24"><path d="M12 2.6 14.6 6.2H9.4z"></path><path d="M5.4 8.2h13.2M7.4 8.2V19M16.6 8.2V19M5 19h14"></path><path d="M10.4 19v-4.4h3.2V19"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 15 6.4H9z"></path><path d="M6.4 9.4h11.2M8 9.4V19M16 9.4V19M4.6 19h14.8M4 21.4h16"></path><path d="M10.4 19v-3.8a1.6 1.6 0 0 1 3.2 0V19"></path></svg>
                         }
                         @case ('lantern') {
-                          <svg viewBox="0 0 24 24"><path d="M10 3.2h4M12 3.2v2.2"></path><path d="M8.4 6.6h7.2L14.4 15H9.6z"></path><path d="M10.2 15h3.6M12 15v4.2"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 3h5.2M12 3v2.4"></path><path d="M7.6 6.6h8.8c.8 3 .8 6 0 9H7.6c-.8-3-.8-6 0-9z"></path><path d="M9.8 6.6c-.8 3-.8 6 0 9M14.2 6.6c.8 3 .8 6 0 9M9.4 18h5.2M12 18v3.4"></path></svg>
                         }
                         @case ('flower') {
-                          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.7"></circle><circle cx="12" cy="6.2" r="2"></circle><circle cx="17" cy="9.1" r="2"></circle><circle cx="15.1" cy="14.6" r="2"></circle><circle cx="8.9" cy="14.6" r="2"></circle><circle cx="7" cy="9.1" r="2"></circle></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.8"></circle><path d="M12 9.8c-1.8-1.6-2-4-.6-5.8 1.9 1 2.4 3.4.6 5.8zM14.2 11c.2-2.4 1.8-4.1 4.2-4.2.1 2.4-1.6 4-4.2 4.2zM13.6 13.8c2.2-.9 4.4-.4 5.8 1.4-1.8 1.5-4.1 1-5.8-1.4zM10.4 13.8c-1.7 2.4-4 2.9-5.8 1.4 1.4-1.8 3.6-2.3 5.8-1.4zM9.8 11C7.2 10.8 5.5 9.2 5.6 6.8c2.4.1 4 1.8 4.2 4.2z"></path></svg>
                         }
                         @case ('tea') {
-                          <svg viewBox="0 0 24 24"><path d="M5 8h9.6v5.2a3.4 3.4 0 0 1-3.4 3.4H8.4A3.4 3.4 0 0 1 5 13.2V8z"></path><path d="M14.6 9.6h1.6a2 2 0 0 1 0 4h-1.6M6.4 19.6h9.2"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9.4h11v4.8a4 4 0 0 1-4 4H8.6a4 4 0 0 1-4-4z"></path><path d="M15.6 10.8h1.8a2.4 2.4 0 0 1 0 4.8h-2M5 21h11.6"></path><path d="M8 6.4c0-1.2 1-1.4 1-2.6M11.6 6.4c0-1.2 1-1.4 1-2.6"></path></svg>
                         }
                         @case ('palm') {
-                          <svg viewBox="0 0 24 24"><path d="M12 20.4V12"></path><path d="M12 12.2C9 9.2 6.2 8.6 4.2 9.2c2.2.3 4 1.6 5.2 3.2"></path><path d="M12 12.2c3-3 5.8-3.6 7.8-3-2.2.3-4 1.6-5.2 3.2"></path><path d="M12 12.2c-1-3.2 0-5.6 2.2-7.2M12 12.2c1-3.2 0-5.6-2.2-7.2"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21c.2-4 .8-7.4 2.2-10.2"></path><path d="M13.2 10.8C10.6 7.8 7.4 6.6 4 7.2c2.6.8 4.6 2.6 5.8 5M13.2 10.8c2-3.4 5-5.2 8.6-5-2.4 1-4.2 3-5.2 5.6M13.2 10.8c-.8-3.6.2-6.4 3-8.4M13.2 10.8c-2.8-2.4-3.6-5-2.8-8"></path><path d="M6.4 21h11.2"></path></svg>
                         }
                         @case ('villa') {
-                          <svg viewBox="0 0 24 24"><path d="M3.6 11.2 12 4.8l8.4 6.4"></path><path d="M6 11v8.6h12V11"></path><path d="M10.2 19.6v-4.4h3.6v4.4"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 11.4 12 4.6l8.6 6.8"></path><path d="M6 10.6V20h12v-9.4"></path><path d="M10.2 20v-4.4h3.6V20M16.8 7.8V5h2.4v4.6"></path><circle cx="12" cy="12.4" r="1.2"></circle></svg>
                         }
                         @case ('peaks') {
-                          <svg viewBox="0 0 24 24"><path d="m2.2 19.2 5.8-10.2 3.4 5 1.6-2.4 3.6 7.6"></path><path d="m12.4 19.2 4-6.6 5.4 6.6"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18.6" cy="5" r="1.7"></circle><path d="m2.4 19.8 5.6-9.6 3.2 4.4 2-2.8 3.4 8"></path><path d="m13.8 19.8 3.8-6 4 6z"></path><path d="M6.6 13.8l1.4 1.2 1.4-1.2"></path></svg>
                         }
                       }
                     </span>
                     <span>{{ place }}</span>
                     @if (searchForm.controls.destination.value === place) {
-                      <svg class="menu-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                        <path d="M5 12l5 5L20 7"></path>
-                      </svg>
+                      <svg class="menu-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#4a0e12" stroke="#e8c56a" stroke-width="1.6"></circle><path d="m8.2 12.4 2.6 2.6 5-5.4" fill="none" stroke="#f6dd9d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                     }
                   </button>
                 </li>
@@ -229,10 +206,7 @@
 
       <div class="search-field dates-field">
         <button type="button" class="dates-trigger" (click)="toggleCalendar($event)" [attr.aria-expanded]="calendarOpen()">
-          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect height="18" rx="2" width="18" x="3" y="4"></rect>
-            <path d="M16 2v4M8 2v4M3 10h18"></path>
-          </svg>
+          <span class="field-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.2" width="16.8" height="15.4" rx="2.6"></rect><path d="M3.6 10h16.8M8 3v4.4M16 3v4.4"></path><path fill="#e8c56a" stroke="none" d="m12 12.2 1 2 2.2.3-1.6 1.6.4 2.2-2-1-2 1 .4-2.2-1.6-1.6 2.2-.3z"></path><circle cx="7.4" cy="17.8" r="1" fill="#e8c56a" stroke="none"></circle><circle cx="16.6" cy="17.8" r="1" fill="#e8c56a" stroke="none"></circle></svg></span>
           <span class="field-copy">
             <span class="field-label">Travel Dates</span>
             <span class="date-line">{{ formatDate(searchForm.controls.dateFrom.value) }} – {{ formatDate(searchForm.controls.dateTo.value) }}</span>
@@ -241,9 +215,9 @@
         @if (calendarOpen()) {
           <div class="calendar" (click)="$event.stopPropagation()">
             <div class="calendar-head">
-              <button type="button" (click)="shiftMonth($event, -1)" [disabled]="!canShowPreviousMonth" aria-label="Previous month">‹</button>
+              <button type="button" (click)="shiftMonth($event, -1)" [disabled]="!canShowPreviousMonth" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
               <span>{{ monthLabel }}</span>
-              <button type="button" (click)="shiftMonth($event, 1)" aria-label="Next month">›</button>
+              <button type="button" (click)="shiftMonth($event, 1)" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
             <div class="calendar-week">
               @for (day of weekDays; track day) {
@@ -269,25 +243,17 @@
 
       <div class="search-field menu-field">
         <button type="button" class="menu-trigger" (click)="toggleMenu($event, 'travellers')" [attr.aria-expanded]="openMenu() === 'travellers'" aria-haspopup="listbox">
-          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-          </svg>
+          <span class="field-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.6" r="3.1"></circle><path d="M3.4 20.2c.7-3.4 2.7-5.1 5.6-5.1s4.9 1.7 5.6 5.1"></path><circle cx="17.2" cy="9" r="2.5"></circle><path d="M16.4 15.4c2.3.2 3.8 1.7 4.3 4.4"></path><path fill="#e8c56a" stroke="none" d="m17.8 2.6.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"></path></svg></span>
           <span class="field-copy">
             <span class="field-label">Travellers</span>
             <span class="menu-value count-value">{{ travellerDisplay }}</span>
           </span>
-          <svg class="menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M6 9l6 6 6-6"></path>
-          </svg>
+          <span class="chevron-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 9.5 5.5 5 5.5-5"></path></svg></span>
         </button>
         @if (openMenu() === 'travellers') {
           <div class="menu-panel is-travellers" (click)="$event.stopPropagation()">
             <label class="menu-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M20 20l-3.5-3.5"></path>
-              </svg>
+              <span class="search-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="6.4"></circle><path d="m15.4 15.4 5 5"></path><path d="M8.2 10.6h4.8M10.6 8.2v4.8" stroke="#e8c56a"></path></svg></span>
               <input
                 type="text"
                 [value]="travellerQuery()"
@@ -305,27 +271,25 @@
                     <span class="option-icon" aria-hidden="true">
                       @switch (option.icon) {
                         @case ('solo') {
-                          <svg viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="2.7"></circle><path d="M6.2 19.6c.6-3.2 2.6-4.8 5.8-4.8s5.2 1.6 5.8 4.8"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="3.2"></circle><path d="M5.6 20.4c.8-3.8 3-5.6 6.4-5.6s5.6 1.8 6.4 5.6"></path><path d="M9.4 4.6c.8-.8 1.7-1.2 2.6-1.2"></path></svg>
                         }
                         @case ('couple') {
-                          <svg viewBox="0 0 24 24"><circle cx="8" cy="7.4" r="2.3"></circle><circle cx="16.2" cy="8" r="2.1"></circle><path d="M3.4 19.6c.5-2.8 2-4.2 4.4-4.2 1.4 0 2.5.6 3.2 1.6"></path><path d="M12.4 19.6c.4-2.6 1.8-3.8 3.8-3.8s3.4 1.2 3.8 3.8"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.4" cy="7.8" r="2.8"></circle><circle cx="16" cy="8.4" r="2.4"></circle><path d="M3.2 20.2c.6-3.2 2.4-4.8 5.2-4.8 1.8 0 3.2.8 4 2.2"></path><path d="M12.8 20.2c.5-2.8 1.9-4.2 4-4.2s3.5 1.4 4 4.2"></path><path d="M12.4 12.2s-1.7-1.2-1.7-2.4c0-.7.6-1.2 1.2-1.2.3 0 .5.1.5.3.1-.2.3-.3.6-.3.6 0 1.1.5 1.1 1.2 0 1.2-1.7 2.4-1.7 2.4z"></path></svg>
                         }
                         @case ('family') {
-                          <svg viewBox="0 0 24 24"><circle cx="5.6" cy="5.4" r="2"></circle><circle cx="18.4" cy="5.4" r="2"></circle><circle cx="12" cy="10.6" r="1.65"></circle><path d="M2.2 16.8c.5-2.6 1.7-3.8 3.4-3.8s2.9 1.2 3.4 3.8"></path><path d="M15 16.8c.5-2.6 1.7-3.8 3.4-3.8s2.9 1.2 3.4 3.8"></path><path d="M9 21c.35-2.15 1.35-3.2 3-3.2s2.65 1.05 3 3.2"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6.4" r="2.4"></circle><circle cx="18" cy="6.4" r="2.4"></circle><circle cx="12" cy="11.4" r="1.9"></circle><path d="M2.4 17.4c.5-2.8 1.7-4.2 3.6-4.2s3.1 1.4 3.6 4.2M14.4 17.4c.5-2.8 1.7-4.2 3.6-4.2s3.1 1.4 3.6 4.2"></path><path d="M8.8 21.2c.4-2.4 1.5-3.6 3.2-3.6s2.8 1.2 3.2 3.6"></path></svg>
                         }
                         @case ('friends') {
-                          <svg viewBox="0 0 24 24"><circle cx="6.2" cy="8.2" r="2"></circle><circle cx="12" cy="5.2" r="2"></circle><circle cx="17.8" cy="8.2" r="2"></circle><path d="M3.2 18.8c.45-2.5 1.6-3.7 3-3.7s2.55 1.2 3 3.7"></path><path d="M9 16.6c.45-2.7 1.6-4 3-4s2.55 1.3 3 4"></path><path d="M14.8 18.8c.45-2.5 1.6-3.7 3-3.7s2.55 1.2 3 3.7"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.4" cy="8.6" r="2.3"></circle><circle cx="12" cy="5.8" r="2.4"></circle><circle cx="17.6" cy="8.6" r="2.3"></circle><path d="M3 19.4c.5-2.8 1.6-4.2 3.4-4.2 1.2 0 2.1.7 2.7 2M8.6 17.2c.5-3 1.6-4.4 3.4-4.4s2.9 1.4 3.4 4.4M14.9 17.2c.6-1.3 1.5-2 2.7-2 1.8 0 2.9 1.4 3.4 4.2"></path></svg>
                         }
                         @case ('corporate') {
-                          <svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2"></rect><path d="M8 7.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5"></path><path d="M3 13h18"></path><path d="M12 13v2.2"></path></svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="8" width="17.2" height="11.6" rx="2.4"></rect><path d="M9 8V6.4A2.4 2.4 0 0 1 11.4 4h1.2A2.4 2.4 0 0 1 15 6.4V8M3.4 13.2h17.2"></path><path d="m12 13.2 1.3 1.5-1.3 4.4-1.3-4.4z"></path></svg>
                         }
                       }
                     </span>
                     <span>{{ option.label }}</span>
                     @if (searchForm.controls.travellers.value === option.label) {
-                      <svg class="menu-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                        <path d="M5 12l5 5L20 7"></path>
-                      </svg>
+                      <svg class="menu-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#4a0e12" stroke="#e8c56a" stroke-width="1.6"></circle><path d="m8.2 12.4 2.6 2.6 5-5.4" fill="none" stroke="#f6dd9d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                     }
                   </button>
                 </li>
@@ -337,9 +301,9 @@
               <div class="count-box">
                 <span>{{ countLabel }}</span>
                 <span class="stepper">
-                  <button type="button" (click)="changeParty($event, -1)" aria-label="Decrease">−</button>
+                  <button type="button" (click)="changeParty($event, -1)" aria-label="Decrease"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg></button>
                   <span>{{ partyCount() }}</span>
-                  <button type="button" (click)="changeParty($event, 1)" aria-label="Increase">+</button>
+                  <button type="button" (click)="changeParty($event, 1)" aria-label="Increase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg></button>
                 </span>
               </div>
             }
@@ -350,9 +314,7 @@
       <div class="search-action">
         <button type="submit" class="search-btn">
           <span>Search Packages</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path d="M9 5l7 7-7 7"></path>
-          </svg>
+          <span class="search-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="5.8"></circle><path d="m14.8 14.8 4.8 4.8"></path><path d="m8.4 10.4 2 2 3.4-3.8"></path></svg></span>
         </button>
       </div>
     </div>

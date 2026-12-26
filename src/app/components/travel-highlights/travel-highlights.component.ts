@@ -1,15 +1,8 @@
 import { Component } from '@angular/core';
-import {
-  LucideBadgeIndianRupee,
-  LucidePhone,
-  LucideShieldCheck,
-  LucideRoute,
-} from '@lucide/angular';
 
 @Component({
   selector: 'app-travel-highlights',
   standalone: true,
-  imports: [LucideRoute, LucidePhone, LucideShieldCheck, LucideBadgeIndianRupee],
   templateUrl: './travel-highlights.component.html',
   styleUrl: './travel-highlights.component.scss',
 })

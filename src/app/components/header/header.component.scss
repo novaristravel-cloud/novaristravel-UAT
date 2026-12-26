@@ -537,3 +537,34 @@
   color: #350811 !important;
   font-weight: 700;
 }
+/* ===== Maroon + gold icon system (2026-12-26) ===== */
+.caret-badge,.mobile-chevron-badge,.enquire-arrow-badge,.mega-arrow-badge{
+  display:inline-grid;place-items:center;flex:0 0 auto;color:#f6dd9d;
+  background:linear-gradient(160deg,#4a0e12 0%,#2b1215 100%);
+  border:1px solid rgba(232,197,106,.85);border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(246,221,157,.35),0 4px 10px rgba(20,4,8,.35);
+}
+.caret-badge{width:20px;height:20px}.caret-badge svg{width:11px;height:11px}
+.mobile-chevron-badge{width:24px;height:24px;transition:transform .2s ease}
+.mobile-chevron-badge svg{width:13px;height:13px}
+.mobile-parent.is-open .mobile-chevron-badge{transform:rotate(180deg)}
+.enquire-arrow-badge,.mega-arrow-badge{width:24px;height:24px}
+.enquire-arrow-badge svg,.mega-arrow-badge svg{width:14px;height:14px}
+.whatsapp-btn{
+  background:linear-gradient(160deg,#4a0e12 0%,#2b1215 100%);
+  border:1px solid rgba(232,197,106,.85);color:#f6dd9d;
+  box-shadow:inset 0 1px 0 rgba(246,221,157,.35);
+}
+.whatsapp-btn:hover{background:linear-gradient(160deg,#5e1218,#340610);border-color:#f6dd9d}
+.wa-icon{width:1.3rem;height:1.3rem;fill:none;color:#f6dd9d}
+.menu-toggle{
+  width:2.6rem;height:2.6rem;padding:0;border-radius:999px;color:#f6dd9d;
+  background:linear-gradient(160deg,#4a0e12 0%,#2b1215 100%);
+  border:1px solid rgba(232,197,106,.85);
+  box-shadow:inset 0 1px 0 rgba(246,221,157,.35);
+}
+.menu-icon{width:20px;height:20px}
+.mega-all::after,.mobile-nav-inner a.mobile-all::after{content:none}
+.mega-all,.mobile-nav-inner a.mobile-all{gap:.5rem}
+.mobile-wa{display:inline-flex;align-items:center;gap:.55rem}
+.mobile-wa .wa-icon{width:1.15rem;height:1.15rem}

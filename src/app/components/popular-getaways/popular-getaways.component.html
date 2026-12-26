@@ -11,8 +11,10 @@
 
   <div class="carousel" (mouseenter)="pause()" (mouseleave)="resume()">
     <button type="button" class="nav prev" (click)="prev()" aria-label="Previous destinations">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H6.5" ></path>
+        <path d="M11.5 5.5 5 12l6.5 6.5" ></path>
+        <circle cx="20" cy="12" r="0.6" fill="currentColor" stroke="none" ></circle>
       </svg>
     </button>
 
@@ -23,6 +25,12 @@
             <img loading="eager" decoding="async" [src]="place.image" [alt]="place.name + ' holiday destination'" [class.is-cover]="place.cover" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
             <span class="card-veil" aria-hidden="true"></span>
             <span class="card-shade"></span>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 17.5 17.5 6.5" ></path>
+                <path d="M9 6.5h8.5V15" ></path>
+              </svg>
+            </span>
             <span class="card-meta">
               <span class="card-name">{{ place.name }}</span><span class="card-from">From ₹{{ place.from.toLocaleString('en-IN') }} per person</span>
             </span>
@@ -32,8 +40,10 @@
     </div>
 
     <button type="button" class="nav next" (click)="next()" aria-label="Next destinations">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12h13.5" ></path>
+        <path d="M12.5 5.5 19 12l-6.5 6.5" ></path>
+        <circle cx="4" cy="12" r="0.6" fill="currentColor" stroke="none" ></circle>
       </svg>
     </button>
   </div>
