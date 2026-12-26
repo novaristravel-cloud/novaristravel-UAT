@@ -1,8 +1,39 @@
-<section class="hero" [class.is-embedded]="embedded" [attr.id]="embedded ? null : 'plan'">
+<section class="hero" [class]="!embedded ? 'hero theme-' + skyTheme() : 'hero is-embedded'" [attr.id]="embedded ? null : 'plan'">
   @if (!embedded) {
-  <div class="hero-media" aria-hidden="true">
-    <img class="hero-photo" src="/assets/flight-window.gif" alt="" />
+  <div class="sky" aria-hidden="true">
+    <div class="sky-orb"></div>
+    @if (skyTheme() === 'night') {
+      <div class="stars">
+        @for (star of stars; track $index) {
+          <span [style.left.%]="star.left" [style.top.%]="star.top" [style.animation-delay.s]="star.delay"></span>
+        }
+      </div>
+    }
+    <div class="cloud cloud-a"></div>
+    <div class="cloud cloud-b"></div>
+    <div class="cloud cloud-c"></div>
+    <div class="cloud cloud-d"></div>
+    @if (skyTheme() === 'rain') {
+      <div class="rain">
+        @for (drop of rainDrops; track $index) {
+          <span [style.left.%]="drop.left" [style.animation-delay.s]="drop.delay" [style.animation-duration.s]="drop.duration"></span>
+        }
+      </div>
+    }
     <div class="hero-shade"></div>
+  </div>
+
+  <nav class="cloud-words" aria-label="Popular destinations">
+    @for (word of cloudWords; track word.id) {
+      <a class="cloud-word" [class]="'cloud-word ' + word.cls" [routerLink]="['/packages', word.id]">{{ word.name }}</a>
+    }
+  </nav>
+
+  <div class="sky-toggle" role="group" aria-label="Preview sky weather">
+    <span class="sky-toggle-label">Sky</span>
+    @for (option of skyOptions; track option.id) {
+      <button type="button" [class.is-active]="skyTheme() === option.id" [attr.aria-pressed]="skyTheme() === option.id" [attr.title]="option.label" (click)="setSkyTheme(option.id)">{{ option.icon }}<span class="sr-only">{{ option.label }}</span></button>
+    }
   </div>
 
   <div class="hero-inner">

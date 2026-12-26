@@ -1,7 +1,7 @@
 import { Component, HostListener, Input, OnInit, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TravelApiService } from '../../core/services/travel-api.service';
 import { packageIdForDestination } from '../packages/data/holiday-packages';
 import { PackageScopeService } from '../packages/data/package-scope.service';
@@ -10,7 +10,7 @@ import { HERO_MEDIA } from '../../shared/data';
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
 })
@@ -24,6 +24,58 @@ export class HeroComponent implements OnInit {
   private readonly router = inject(Router);
 
   readonly searchMessage = signal<string | null>(null);
+  readonly skyTheme = signal<'sunny' | 'rain' | 'sunset' | 'night'>(this.themeForHour(new Date().getHours()));
+  private skyManual = false;
+  readonly skyOptions = [
+    { id: 'sunny', label: 'Sunny', icon: '☀' },
+    { id: 'rain', label: 'Rain', icon: '🌧' },
+    { id: 'sunset', label: 'Sunset', icon: '🌇' },
+    { id: 'night', label: 'Night', icon: '🌙' },
+  ] as const;
+  readonly cloudWords = [
+    { name: 'Kerala', id: 'kerala', cls: 'cw-1' },
+    { name: 'Maldives', id: 'maldives', cls: 'cw-2' },
+    { name: 'Dubai', id: 'dubai', cls: 'cw-3' },
+    { name: 'Bali', id: 'bali', cls: 'cw-4' },
+    { name: 'Thailand', id: 'thailand', cls: 'cw-5' },
+  ] as const;
+  readonly rainDrops = Array.from({ length: 48 }, (_, i) => ({
+    left: (i * 37) % 100,
+    delay: ((i * 53) % 90) / 100,
+    duration: 0.65 + ((i * 29) % 40) / 100,
+  }));
+  readonly stars = Array.from({ length: 42 }, (_, i) => ({
+    left: (i * 41) % 100,
+    top: (i * 23) % 62,
+    delay: ((i * 31) % 30) / 10,
+  }));
+
+  private themeForHour(hour: number): 'sunny' | 'sunset' | 'night' {
+    if (hour >= 6 && hour < 16) return 'sunny';
+    if (hour >= 16 && hour < 19) return 'sunset';
+    return 'night';
+  }
+
+  setSkyTheme(theme: 'sunny' | 'rain' | 'sunset' | 'night'): void {
+    this.skyManual = true;
+    this.skyTheme.set(theme);
+  }
+
+  /** Live Chennai weather in the background; never blocks render, fails silently. */
+  private loadLiveWeather(): void {
+    if (this.embedded || typeof fetch === 'undefined') return;
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=13.0827&longitude=80.2707&current=weather_code,is_day&timezone=Asia%2FKolkata';
+    fetch(url)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || this.skyManual) return;
+        const code = Number(data?.current?.weather_code ?? -1);
+        const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+        if (isRain) this.skyTheme.set('rain');
+      })
+      .catch(() => undefined);
+  }
+
   readonly heroMedia = toSignal(this.travelApi.getHeroMedia(), { initialValue: HERO_MEDIA });
 
   readonly services = [
@@ -160,6 +212,7 @@ export class HeroComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    setTimeout(() => this.loadLiveWeather(), 600);
     const today = this.todayIso();
     if (this.searchForm.controls.dateFrom.value < today) {
       this.searchForm.controls.dateFrom.setValue(today);

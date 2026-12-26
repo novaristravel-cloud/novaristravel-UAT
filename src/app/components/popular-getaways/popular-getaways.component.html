@@ -20,7 +20,7 @@
       <div #track class="track" [class.no-transition]="!animate" [style.transform]="'translateX(-' + offset + 'px)'">
         @for (place of slides; track $index) {
           <a class="card" [class.is-center]="isCenter($index)" data-purpose="destination-card" [routerLink]="['/packages', place.id]" [attr.aria-label]="place.name + ' holiday packages from ₹' + place.from">
-            <img [src]="place.image" [alt]="place.name + ' holiday destination'" [class.is-cover]="place.cover" loading="lazy" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
+            <img [src]="place.image" [alt]="place.name + ' holiday destination'" [class.is-cover]="place.cover" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
             <span class="card-veil" aria-hidden="true"></span>
             <span class="card-shade"></span>
             <span class="card-meta">
