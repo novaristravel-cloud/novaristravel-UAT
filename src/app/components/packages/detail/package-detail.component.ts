@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { combineLatest } from 'rxjs';
 import { HolidayPackage, findHolidayPackage, packageOffer } from '../data/holiday-packages';
 
-const HERO = '/assets/packages/kerala.jpg';
+const HERO = '/assets/dest-kerala.jpg';
 const VIDEO = '/assets/dest-kerala.jpg';
 const PALM = '/assets/dest-maldives.jpg';
 const BOAT = '/assets/packages/kerala.jpg';

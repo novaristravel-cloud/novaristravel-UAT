@@ -1259,3 +1259,83 @@
   .cloud-a{left:6%}.cloud-b{left:58%}.cloud-c{left:30%}.cloud-d{left:78%}
   .cw-1{left:4%}.cw-2{left:64%}.cw-3{left:72%}.cw-4{left:14%}.cw-5{left:44%}
 }
+
+/* ===== Cloud words safe lanes + toggle clear of headline (2026-12-26 fix) ===== */
+.cloud-words{top:4.7rem;bottom:auto;height:6.4rem;overflow:hidden;z-index:3}
+.cloud-word{left:0;animation:driftSafe ease-in-out infinite alternate,floaty 3.6s ease-in-out infinite alternate;white-space:nowrap}
+@keyframes driftSafe{from{translate:2vw 0}to{translate:calc(100vw - 170px) 0}}
+.cw-1{top:.2rem;animation-duration:26s}
+.cw-2{top:2.6rem;animation-duration:32s;animation-delay:-14s}
+.cw-3{top:.2rem;animation-duration:38s;animation-delay:-24s}
+.cw-4{top:2.6rem;animation-duration:29s;animation-delay:-7s}
+.cw-5{top:4.9rem;animation-duration:35s;animation-delay:-19s}
+.sky-toggle{top:4.7rem;right:1rem;z-index:6}
+.hero:not(.is-embedded) .hero-inner{top:11.6rem}
+@media (max-width:767px){
+  .cloud-words{top:7.3rem;height:6.6rem}
+  .cw-2,.cw-4{display:block}
+  .cloud-word{font-size:.88rem;padding:.42rem .8rem}
+  @keyframes driftSafe{from{translate:2vw 0}to{translate:calc(100vw - 145px) 0}}
+  .sky-toggle{top:4.6rem;right:.6rem;padding:.28rem .4rem}
+  .sky-toggle-label{opacity:1}
+  .hero-inner{padding-top:14.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .cloud-word{animation:none!important}
+  .cw-1{left:3%}.cw-2{left:38%}.cw-3{left:68%}.cw-4{left:16%}.cw-5{left:52%}
+}
+
+/* ===== Laptop/desktop layout fix (2026-12-26) =====
+   Root cause: hero height was capped at 600px while hero-inner was pushed
+   to top:11.6rem and search was absolutely positioned at bottom:-36px with
+   overflow:hidden — headline + services + search no longer fit, so they
+   overlapped/clipped at laptop widths. Desktop now uses normal flow. */
+@media (min-width:768px){
+  .hero:not(.is-embedded){
+    height:auto;
+    max-height:none;
+    min-height:46rem;
+    padding:11.8rem 0 3.2rem;
+    overflow:hidden;
+  }
+  .hero:not(.is-embedded) .hero-inner{
+    position:relative;
+    top:auto;left:auto;
+    width:min(100% - 3rem,980px);
+    margin:0 auto;
+    transform:none;
+  }
+  .hero:not(.is-embedded) .services{
+    flex-wrap:nowrap;
+    gap:10px;
+    margin-top:26px;
+  }
+  .hero:not(.is-embedded) .services li{width:auto;flex:1 1 0;min-width:0}
+  .hero:not(.is-embedded) .search-wrap{
+    position:relative;
+    left:auto;bottom:auto;
+    width:min(100% - 3rem,76rem);
+    margin:3rem auto 0;
+    transform:none;
+  }
+  .hero:not(.is-embedded) .search-card{
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1.2fr) minmax(0,1.05fr) auto;
+    align-items:stretch;
+  }
+  .hero:not(.is-embedded) .search-field{align-items:center;min-width:0}
+  .hero:not(.is-embedded) .search-action{display:flex;align-items:center}
+  .hero:not(.is-embedded) .plan-tabs{left:2.5rem}
+  .cloud-words{top:4.9rem;height:6.2rem}
+  .sky-toggle{top:4.9rem;right:1.25rem}
+}
+@media (min-width:1024px){
+  .hero:not(.is-embedded){padding-top:12.2rem}
+  .hero:not(.is-embedded) .search-wrap{width:min(100% - 4rem,76rem)}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .line-serif{font-size:clamp(32px,4.2vw,44px)}
+  .line-script{font-size:clamp(44px,6vw,62px)}
+  .hero:not(.is-embedded) .search-card{border-radius:28px}
+  .hero:not(.is-embedded) .search-field{padding:10px 16px}
+  .search-btn{padding:12px 20px}
+}

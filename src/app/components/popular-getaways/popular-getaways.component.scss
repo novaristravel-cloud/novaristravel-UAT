@@ -101,7 +101,7 @@
   overflow: hidden;
   border: 1.5px solid rgba(232, 197, 106, 0.9);
   border-radius: 1.15rem;
-  background: linear-gradient(160deg,#5b2333,#2b1215); text-decoration:none; display:block;
+  background: linear-gradient(160deg,#7fb6d9,#5b2333 70%,#2b1215); text-decoration:none; display:block;
   box-shadow: 0 16px 32px rgba(43, 18, 21, 0.16);
   cursor: pointer;
 
@@ -140,7 +140,7 @@
 .card-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.12) 42%, transparent 100%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.05) 42%, transparent 100%);
 }
 
 .card-meta {

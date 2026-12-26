@@ -19,14 +19,14 @@
   flex-direction: column;
   justify-content: flex-end;
   min-height: 380px;
-  background: #1c1917;
+  background: linear-gradient(160deg,#7fb6d9,#3d0c12);
   color: #fff;
   overflow: hidden;
 
-  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.82); }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.95); }
 }
 
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 10, 9, 0.9), rgba(28, 25, 23, 0.4) 50%, rgba(28, 25, 23, 0.6)); }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 10, 9, 0.78), rgba(28, 25, 23, 0.18) 50%, rgba(28, 25, 23, 0.28)); }
 .hero-copy { position: relative; z-index: 1; width: 100%; max-width: 80rem; margin: 0 auto; padding: 2rem 1rem 2.5rem; }
 .crumbs { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.844rem; line-height: 1rem; color: rgba(214, 211, 209, 0.9);
   a { color: inherit; text-decoration: none; }

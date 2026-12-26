@@ -1,6 +1,6 @@
 @if (item(); as pkg) {
   <section class="hero">
-    <img [src]="heroImage()" [alt]="pkg.alt" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
+    <img loading="eager" fetchpriority="high" decoding="async" [src]="heroImage()" [alt]="pkg.alt" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -284,8 +284,8 @@
         <div class="shot-card">
           <span>Captured By Explorers</span>
           <div class="mini-polaroids">
-            <figure><img src="/assets/dest-kerala.jpg" alt="Cochin heritage and Kerala backwaters" loading="lazy" /><figcaption>Cochin Heritage</figcaption></figure>
-            <figure class="is-front"><img src="/assets/packages/kerala.jpg" alt="Kerala houseboat on the backwaters" loading="lazy" /><figcaption>Kerala Houseboat Experience</figcaption></figure>
+            <figure><img src="/assets/dest-kerala.jpg" alt="Cochin heritage and Kerala backwaters" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/assets/packages/hero.jpg'" /><figcaption>Cochin Heritage</figcaption></figure>
+            <figure class="is-front"><img src="/assets/packages/kerala.jpg" alt="Kerala houseboat on the backwaters" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/assets/packages/hero.jpg'" /><figcaption>Kerala Houseboat Experience</figcaption></figure>
           </div>
           <p>Over 1,200+ discerning travelers hosted since 2021.</p>
         </div>
