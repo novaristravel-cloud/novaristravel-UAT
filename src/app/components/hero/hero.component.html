@@ -1,6 +1,7 @@
 <section class="hero" [class]="!embedded ? 'hero theme-' + skyTheme() : 'hero is-embedded'" [attr.id]="embedded ? null : 'plan'">
   @if (!embedded) {
   <div class="sky" aria-hidden="true">
+    <img class="hero-bg" src="/assets/dest-kerala.jpg" alt="" fetchpriority="high" />
     <div class="sky-orb"></div>
     @if (skyTheme() === 'night') {
       <div class="stars">
@@ -23,18 +24,7 @@
     <div class="hero-shade"></div>
   </div>
 
-  <nav class="cloud-words" aria-label="Popular destinations">
-    @for (word of cloudWords; track word.id) {
-      <a class="cloud-word" [class]="'cloud-word ' + word.cls" [routerLink]="['/packages', word.id]">{{ word.name }}</a>
-    }
-  </nav>
 
-  <div class="sky-toggle" role="group" aria-label="Preview sky weather">
-    <span class="sky-toggle-label">Sky</span>
-    @for (option of skyOptions; track option.id) {
-      <button type="button" [class.is-active]="skyTheme() === option.id" [attr.aria-pressed]="skyTheme() === option.id" [attr.title]="option.label" (click)="setSkyTheme(option.id)">{{ option.icon }}<span class="sr-only">{{ option.label }}</span></button>
-    }
-  </div>
 
   <div class="hero-inner">
     <div class="hero-copy">

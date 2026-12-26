@@ -162,8 +162,8 @@ export class HeroComponent implements OnInit {
 
   get destinationHint(): string {
     return this.searchForm.controls.packageType.value === 'International'
-      ? 'Search destination (e.g., Dubai, Bali...)'
-      : 'Search destination (e.g., Kerala, Goa...)';
+      ? 'Dubai, Bali, Thailand...'
+      : 'Kerala, Goa, Kashmir...';
   }
 
   get filteredDestinations(): readonly string[] {

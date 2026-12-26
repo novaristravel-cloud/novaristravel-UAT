@@ -315,3 +315,11 @@
 }
 
 .card-from{display:block;color:#f6dd9d;font-size:.9rem;font-weight:600;margin-top:.35rem}
+
+/* Clean cards: no baked-text images, single overlay (2026-12-26) */
+.card img{object-position:center center}
+@media (min-width:700px){
+  .card:not(.is-center) .card-veil{opacity:.22}
+  .card{transform:scale(.92)}
+  .card.is-center{transform:scale(1.06)}
+}
