@@ -1417,3 +1417,22 @@
   .hero:not(.is-embedded) .search-card{grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(0,1.15fr) auto}
   .hero:not(.is-embedded) .menu-value,.hero:not(.is-embedded) .date-line{font-size:16px}
 }
+
+/* ===== Search dropdown visibility fix (2026-12-26) =====
+   Root cause: .hero overflow:hidden clipped dropdown panels at the hero
+   bottom edge — only the search box showed, options were cut off behind
+   Popular Getaways. Background layers live inside .sky (overflow:hidden),
+   so the hero itself can safely be overflow:visible. Hero gets its own
+   stacking context above following sections. */
+.hero:not(.is-embedded){overflow:visible;z-index:40}
+.hero:not(.is-embedded) .sky{overflow:hidden}
+.hero:not(.is-embedded) .search-wrap{z-index:50}
+.hero:not(.is-embedded) .search-card{overflow:visible}
+.hero:not(.is-embedded) .menu-panel,
+.hero:not(.is-embedded) .calendar{z-index:70;box-shadow:0 24px 48px rgba(42,16,8,.28),0 4px 12px rgba(42,16,8,.12)}
+.hero:not(.is-embedded) .menu-field:has(.menu-panel),
+.hero:not(.is-embedded) .dates-field:has(.calendar){z-index:70}
+@media (max-width:767px){
+  .hero:not(.is-embedded) .menu-panel{position:fixed;left:1rem;right:1rem;bottom:6.4rem;width:auto;max-height:55dvh;z-index:90}
+  .hero:not(.is-embedded) .calendar{position:fixed;left:1rem;right:1rem;bottom:6.4rem;top:auto;width:auto;max-height:60dvh;overflow:auto;z-index:90}
+}
