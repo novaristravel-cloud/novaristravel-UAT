@@ -336,7 +336,7 @@
   outline: none;
 
   &::placeholder {
-    color: #a89888;
+    color: #6f6259;
   }
 
   &:focus {
@@ -446,7 +446,7 @@
   }
 
   &.is-placeholder {
-    color: #a89888;
+    color: #6f6259;
     font-weight: 500;
   }
 
@@ -519,7 +519,7 @@
     box-shadow: none;
 
     &::placeholder {
-      color: #a8a29e;
+      color: #6f6259;
       font-weight: 500;
     }
 
@@ -582,7 +582,7 @@
     radial-gradient(120% 80% at 50% 0%, rgba(255, 228, 164, 0.55), transparent 62%),
     linear-gradient(180deg, #fffaf3 0%, #f4e6c8 100%);
   box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.7);
-  color: #c5a059;
+  color: #8a6d2f;
 
   svg {
     width: 1.2rem;

@@ -538,7 +538,7 @@ font-size: 15.5px;
 font-weight: 600;
 outline: none;
 &::placeholder {
-color: #a8a29e;
+color: #6f6259;
 font-weight: 500;
 }
 }
@@ -591,7 +591,7 @@ background:
 radial-gradient(120% 80% at 50% 0%, rgba(255, 228, 164, 0.55), transparent 62%),
 linear-gradient(180deg, #fffaf3 0%, #f4e6c8 100%);
 box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.7);
-color: #c5a059;
+color: #8a6d2f;
 svg {
 width: 1.2rem;
 height: 1.2rem;
@@ -1279,3 +1279,25 @@ border:1px solid rgba(232,197,106,.8);border-radius:10px;
 .count-box .stepper button svg{width:16px;height:16px}
 .count-box .stepper button:hover{background:linear-gradient(160deg,#5e1218,#3a0d12);color:#f6dd9d}
 @media (max-width:767px){.field-badge{width:36px;height:36px;border-radius:11px}.field-badge svg{width:20px;height:20px}}
+
+
+/* Search field label/date overflow fix (desktop) */
+@media (min-width: 901px) {
+  .search-card { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.45fr) minmax(0, 1fr) auto !important; }
+  .hero:not(.is-embedded) .search-card { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.45fr) minmax(0, 1fr) auto !important; }
+}
+.field-copy { min-width: 0; flex: 1 1 auto; }
+.field-label {
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.menu-value, .date-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.menu-trigger, .dates-trigger { min-width: 0; width: 100%; }
+.calendar-grid button { min-height: 44px; }

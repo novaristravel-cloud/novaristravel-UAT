@@ -1,6 +1,21 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { isValidIndianMobile, normalizeIndianPhone, openWhatsApp, whatsAppUrl } from '../../../shared/contact-utils';
+
+export const SERVICE_OPTIONS = [
+  { slug: '', label: 'Holiday Package' },
+  { slug: 'flight-tickets', label: 'Flight Tickets' },
+  { slug: 'hotel-bookings', label: 'Hotel Bookings' },
+  { slug: 'holiday-packages', label: 'Holiday Packages' },
+  { slug: 'visa-assistance', label: 'Visa Assistance' },
+  { slug: 'honeymoon-packages', label: 'Honeymoon Packages' },
+  { slug: 'corporate-travel', label: 'Corporate Travel' },
+] as const;
+
+/** Services where a holiday destination is not required to enquire. */
+const DESTINATION_OPTIONAL = new Set(['visa-assistance', 'flight-tickets', 'corporate-travel']);
 
 @Component({
   selector: 'app-contact-enquiry',
@@ -11,8 +26,12 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 })
 export class ContactEnquiryComponent {
   private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
 
   submitted = false;
+  readonly popupBlocked = signal(false);
+  readonly serviceOptions = SERVICE_OPTIONS;
+  fallbackUrl = '';
 
   readonly domesticDestinations = [
     'Kerala',
@@ -36,20 +55,12 @@ export class ContactEnquiryComponent {
     'Azerbaijan & Georgia',
   ];
 
-  readonly months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
+  readonly months: string[] = Array.from({ length: 12 }, (_, i) => {
+    const date = new Date();
+    date.setDate(1);
+    date.setMonth(date.getMonth() + i);
+    return new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(date);
+  });
 
   readonly destinationIcons: Record<string, string> = {
     Kerala: 'boat',
@@ -84,23 +95,69 @@ export class ContactEnquiryComponent {
   readonly travellerQuery = signal('');
 
   readonly form = this.fb.nonNullable.group({
-    fullName: ['', Validators.required],
-    phone: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
-    email: [''],
+    service: [''],
+    fullName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(80)]],
+    phone: ['', [Validators.required, Validators.pattern(/^[6-9][0-9]{9}$/)]],
+    email: ['', [Validators.email, Validators.maxLength(120)]],
     destination: ['', Validators.required],
     travelType: ['Domestic'],
     travelMonth: [''],
-    departureCity: [''],
+    departureCity: ['', Validators.maxLength(60)],
     travellers: [''],
     partySize: [''],
-    budget: [''],
-    message: [''],
+    budget: ['', Validators.maxLength(40)],
+    message: ['', Validators.maxLength(1000)],
   });
 
   constructor() {
     this.form.controls.travelType.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
-      this.form.controls.destination.setValue('');
+      const current = this.form.controls.destination.value;
+      if (current && !this.destinations.includes(current)) {
+        this.form.controls.destination.setValue('');
+      }
     });
+    this.form.controls.service.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => this.syncDestinationValidator());
+    // ?service=visa-assistance etc. from the hero service chips.
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((query) => {
+      const service = query.get('service') ?? '';
+      if (SERVICE_OPTIONS.some((o) => o.slug === service)) {
+        this.form.controls.service.setValue(service);
+      }
+      const type = query.get('type');
+      if (type && /international/i.test(type)) this.form.controls.travelType.setValue('International');
+      const destination = query.get('destination');
+      if (destination && this.destinations.includes(destination)) {
+        this.form.controls.destination.setValue(destination);
+      }
+      this.syncDestinationValidator();
+    });
+  }
+
+  get serviceLabel(): string {
+    return SERVICE_OPTIONS.find((o) => o.slug === this.form.controls.service.value)?.label ?? 'Holiday Package';
+  }
+
+  get destinationRequired(): boolean {
+    return !DESTINATION_OPTIONAL.has(this.form.controls.service.value);
+  }
+
+  private syncDestinationValidator(): void {
+    const control = this.form.controls.destination;
+    if (this.destinationRequired) control.addValidators(Validators.required);
+    else control.removeValidators(Validators.required);
+    control.updateValueAndValidity({ emitEvent: false });
+  }
+
+  errorText(name: string): string {
+    const control = this.form.get(name);
+    if (!control || !this.submitted || control.valid) return '';
+    switch (name) {
+      case 'fullName': return 'Enter your full name (at least 2 characters).';
+      case 'phone': return 'Enter a valid 10-digit Indian mobile number.';
+      case 'email': return 'Enter a valid email address, or leave it blank.';
+      case 'destination': return 'Select a destination or interest.';
+      default: return 'Check this field.';
+    }
   }
 
   get destinations(): readonly string[] {
@@ -123,6 +180,11 @@ export class ContactEnquiryComponent {
       return this.travellerOptions;
     }
     return this.travellerOptions.filter((option) => option.label.toLowerCase().includes(term));
+  }
+
+  @HostListener('document:keydown.escape')
+  closeOnEscape(): void {
+    this.openMenu.set(null);
   }
 
   @HostListener('document:click')
@@ -197,7 +259,9 @@ export class ContactEnquiryComponent {
 
   keepDigits(event: Event, controlName: 'phone' | 'partySize', maxLength?: number): void {
     const input = event.target as HTMLInputElement;
-    const digits = input.value.replace(/\D/g, '');
+    const digits = controlName === 'phone'
+      ? normalizeIndianPhone(input.value)
+      : input.value.replace(/\D/g, '');
     const next = maxLength ? digits.slice(0, maxLength) : digits;
     if (input.value !== next) {
       input.value = next;
@@ -207,17 +271,26 @@ export class ContactEnquiryComponent {
 
   sendEnquiry(): void {
     this.submitted = true;
+    this.popupBlocked.set(false);
+    for (const name of ['fullName', 'email', 'departureCity', 'budget', 'message'] as const) {
+      const control = this.form.controls[name];
+      control.setValue(control.value.trim());
+    }
     if (this.form.invalid) {
+      const firstInvalid = ['fullName', 'phone', 'destination', 'email'].find(
+        (name) => this.form.get(name)?.invalid,
+      );
+      if (firstInvalid) document.getElementById(`enquiry-${firstInvalid}`)?.focus();
       return;
     }
-
     const value = this.form.getRawValue();
-    const phone = /^[0-9]{10}$/.test(value.phone) ? `+91 ${value.phone}` : value.phone;
+    const phone = isValidIndianMobile(value.phone) ? `+91 ${value.phone}` : value.phone;
     const details = [
+      `*Service:* ${this.serviceLabel}`,
       `*Full name:* ${value.fullName}`,
       `*Phone:* ${phone}`,
       value.email ? `*Email:* ${value.email}` : '',
-      `*Destination:* ${value.destination}`,
+      value.destination ? `*Destination:* ${value.destination}` : '',
       `*Travel style:* ${value.travelType}`,
       value.travelMonth ? `*Preferred month:* ${value.travelMonth}` : '',
       value.departureCity ? `*Departure city:* ${value.departureCity}` : '',
@@ -225,19 +298,19 @@ export class ContactEnquiryComponent {
       value.budget ? `*Budget per person:* ${value.budget}` : '',
       value.message ? `*Special request:* ${value.message}` : '',
     ].filter(Boolean);
-    const lines = [
+    const text = [
       'Dear Novaris Travel,',
       '',
-      'I would like to plan a journey and kindly request your assistance with the details below.',
+      `I would like to enquire about *${this.serviceLabel}* and kindly request your assistance with the details below.`,
       '',
       ...details,
       '',
       'I look forward to your recommendations.',
       '',
       'With kind regards',
-    ];
-
-    const url = `https://wa.me/919600089904?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener');
+    ].join('\n');
+    this.fallbackUrl = whatsAppUrl(text);
+    this.popupBlocked.set(!openWhatsApp(text));
   }
 }
+

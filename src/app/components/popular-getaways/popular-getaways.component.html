@@ -9,7 +9,7 @@
     <p>Start your travel journey with our handpicked destinations</p>
   </header>
 
-  <div class="carousel" (mouseenter)="pause()" (mouseleave)="resume()">
+  <div class="carousel" (mouseenter)="pause()" (mouseleave)="resume()" (focusin)="pause()" (focusout)="resume()">
     <button type="button" class="nav prev" (click)="prev()" aria-label="Previous destinations">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M20 12H6.5" ></path>
@@ -21,8 +21,8 @@
     <div class="viewport" #viewport>
       <div #track class="track" [class.no-transition]="!animate" [style.transform]="'translateX(-' + offset + 'px)'">
         @for (place of slides; track $index) {
-          <a class="card" [class.is-center]="isCenter($index)" data-purpose="destination-card" [routerLink]="['/packages', place.id]" [attr.aria-label]="place.name + ' holiday packages from ₹' + place.from">
-            <img loading="eager" decoding="async" [src]="place.image" [alt]="place.name + ' holiday destination'" [class.is-cover]="place.cover" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
+          <a class="card" [class.is-center]="isCenter($index)" data-purpose="destination-card" [routerLink]="['/packages', place.id]" [attr.aria-label]="place.name + ' holiday packages from ₹' + place.from" [attr.aria-hidden]="$index >= destinations.length ? true : null" [attr.tabindex]="$index >= destinations.length ? -1 : null">
+            <img loading="lazy" decoding="async" width="1200" height="655" [src]="place.image" [alt]="$index >= destinations.length ? '' : place.name + ' holiday destination'" [class.is-cover]="place.cover" (error)="$any($event.target).src = '/assets/packages/hero.jpg'" />
             <span class="card-veil" aria-hidden="true"></span>
             <span class="card-shade"></span>
             <span class="card-arrow" aria-hidden="true">

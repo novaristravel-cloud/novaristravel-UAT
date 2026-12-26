@@ -46,6 +46,7 @@ export class SeoService {
   apply(url: string): void {
     const path = url.split(/[?#]/)[0] || '/';
     let meta = ROUTE_META[path];
+    let ogImage = `${SITE_ORIGIN}/assets/packages/hero.jpg`;
     const pkgMatch = path.match(/^\/packages\/([a-z0-9-]+)$/);
     if (pkgMatch) {
       const pkg = findHolidayPackage(pkgMatch[1]);
@@ -54,28 +55,40 @@ export class SeoService {
           title: `${pkg.title} Package — ${pkg.nights} Nights / ${pkg.days} Days from ₹${pkg.price.toLocaleString('en-IN')} | Novaris Travel`,
           description: `${pkg.tagline}. ${pkg.places}. ${pkg.hotel}, ${pkg.meals}, ${pkg.transfer}. Starting from ₹${pkg.price.toLocaleString('en-IN')} per person. Enquire: +91 96000 89904.`,
         };
+        ogImage = `${SITE_ORIGIN}${pkg.image}`;
       }
     }
-    meta ??= { title: 'Novaris Travel — The Art of Travel', description: ROUTE_META['/'].description };
+    const known = !!meta;
+    meta ??= {
+      title: 'Page not found | Novaris Travel',
+      description: 'This page may have moved. Browse Novaris Travel holiday packages or contact +91 96000 89904.',
+    };
     const canonical = `${SITE_ORIGIN}${path === '/' ? '/' : path}`;
     this.title.setTitle(meta.title);
     this.meta.updateTag({ name: 'description', content: meta.description });
+    // Unknown routes / invalid package slugs: noindex and no self-canonical.
+    this.meta.updateTag({ name: 'robots', content: known ? 'index, follow' : 'noindex, follow' });
     this.meta.updateTag({ property: 'og:title', content: meta.title });
     this.meta.updateTag({ property: 'og:description', content: meta.description });
-    this.meta.updateTag({ property: 'og:url', content: canonical });
+    if (known) this.meta.updateTag({ property: 'og:url', content: canonical });
+    else this.meta.removeTag("property='og:url'");
     this.meta.updateTag({ property: 'og:type', content: 'website' });
-    this.meta.updateTag({ property: 'og:image', content: `${SITE_ORIGIN}/assets/packages/hero.jpg` });
+    this.meta.updateTag({ property: 'og:image', content: ogImage });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: meta.title });
     this.meta.updateTag({ name: 'twitter:description', content: meta.description });
     let link = this.doc.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!link) {
-      link = this.doc.createElement('link');
-      link.rel = 'canonical';
-      this.doc.head.appendChild(link);
+    if (!known) {
+      link?.remove();
+    } else {
+      if (!link) {
+        link = this.doc.createElement('link');
+        link.rel = 'canonical';
+        this.doc.head.appendChild(link);
+      }
+      link.href = canonical;
     }
-    link.href = canonical;
-    this.setJsonLd(path);
+    this.setJsonLd(known ? path : '');
   }
 
   private setJsonLd(path: string): void {

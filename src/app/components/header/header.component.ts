@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, HostListener, inject, OnDestroy, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
@@ -54,6 +54,18 @@ export class HeaderComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.setPageScroll(false);
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    // Growing past the mobile breakpoint must not leave the page scroll-locked.
+    if (window.innerWidth >= 1024 && this.menuOpen()) this.closeMenu();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.destinationsOpen()) this.destinationsOpen.set(false);
+    else if (this.menuOpen()) this.closeMenu();
   }
 
   toggleMenu(): void {

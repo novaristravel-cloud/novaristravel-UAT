@@ -1,7 +1,7 @@
 <section class="hero" [class]="!embedded ? 'hero theme-' + skyTheme() : 'hero is-embedded'" [attr.id]="embedded ? null : 'plan'">
   @if (!embedded) {
   <div class="sky" aria-hidden="true">
-    <img class="hero-bg" src="/assets/dest-kerala.jpg" alt="" fetchpriority="high" />
+    <img class="hero-bg" src="/assets/dest-kerala.jpg" alt="" fetchpriority="high" decoding="async" width="1200" height="655" />
     <div class="sky-orb"></div>
     @if (skyTheme() === 'night') {
       <div class="stars">

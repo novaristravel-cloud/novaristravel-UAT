@@ -14,27 +14,29 @@
 - FAQs (booking, inclusions, payment, cancellation): https://novaristravel-uat.novaristravels.workers.dev/faq
 - Contact / enquiry: https://novaristravel-uat.novaristravels.workers.dev/contact
 - About: https://novaristravel-uat.novaristravels.workers.dev/about
+- Privacy policy: https://novaristravel-uat.novaristravels.workers.dev/privacy
+- Terms of service: https://novaristravel-uat.novaristravels.workers.dev/terms
 - Cancellation policy: https://novaristravel-uat.novaristravels.workers.dev/cancellation
 
 ## Packages (starting-from, per person, twin sharing)
-- Kerala: https://novaristravel-uat.novaristravels.workers.dev/packages/kerala
-- Kashmir: https://novaristravel-uat.novaristravels.workers.dev/packages/kashmir
-- Goa: https://novaristravel-uat.novaristravels.workers.dev/packages/goa
-- Andaman: https://novaristravel-uat.novaristravels.workers.dev/packages/andaman
-- Himachal: https://novaristravel-uat.novaristravels.workers.dev/packages/himachal
-- Rajasthan: https://novaristravel-uat.novaristravels.workers.dev/packages/rajasthan
-- Ooty: https://novaristravel-uat.novaristravels.workers.dev/packages/ooty
-- Dubai: https://novaristravel-uat.novaristravels.workers.dev/packages/dubai
-- Thailand: https://novaristravel-uat.novaristravels.workers.dev/packages/thailand
-- Singapore: https://novaristravel-uat.novaristravels.workers.dev/packages/singapore
-- Bali: https://novaristravel-uat.novaristravels.workers.dev/packages/bali
-- Vietnam: https://novaristravel-uat.novaristravels.workers.dev/packages/vietnam
-- Maldives: https://novaristravel-uat.novaristravels.workers.dev/packages/maldives
-- Mauritius: https://novaristravel-uat.novaristravels.workers.dev/packages/mauritius
-- Azerbaijan: https://novaristravel-uat.novaristravels.workers.dev/packages/azerbaijan
-- Srilanka: https://novaristravel-uat.novaristravels.workers.dev/packages/srilanka
+- Kerala Holiday (Cochin, Alleppey, Munnar; 4 Nights / 5 Days; starting from ₹13,499 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/kerala
+- Kashmir Holiday (Srinagar, Gulmarg, Pahalgam; 5 Nights / 6 Days; starting from ₹15,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/kashmir
+- Goa Holiday (North Goa, South Goa; 3 Nights / 4 Days; starting from ₹11,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/goa
+- Andaman Island (Port Blair, Havelock; 3 Nights / 4 Days; starting from ₹16,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/andaman
+- Himachal Pradesh (Manali, Solang Valley, Kullu; 5 Nights / 6 Days; starting from ₹12,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/himachal
+- Rajasthan Royal Holiday (Jaipur, Jodhpur, Udaipur; 5 Nights / 6 Days; starting from ₹20,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/rajasthan
+- Ooty & Coorg (Ooty, Coorg; 4 Nights / 5 Days; starting from ₹17,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/ooty
+- Dubai (Dubai; 4 Nights / 5 Days; starting from ₹49,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/dubai
+- Thailand (Bangkok & Pattaya; 4 Nights / 5 Days; starting from ₹39,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/thailand
+- Singapore & Malaysia (Singapore, Malaysia; 5 Nights / 6 Days; starting from ₹59,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/singapore
+- Bali (Bali; 4 Nights / 5 Days; starting from ₹49,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/bali
+- Vietnam (Vietnam; 5 Nights / 6 Days; starting from ₹54,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/vietnam
+- Maldives (Maldives; 4 Nights / 5 Days; starting from ₹59,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/maldives
+- Mauritius (Mauritius; 5 Nights / 6 Days; starting from ₹79,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/mauritius
+- Azerbaijan & Georgia (Azerbaijan, Georgia; 5 Nights / 6 Days; starting from ₹54,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/azerbaijan
+- Sri Lanka (Sri Lanka; 5 Nights / 6 Days; starting from ₹44,999 per person): https://novaristravel-uat.novaristravels.workers.dev/packages/srilanka
 
 ## Notes
-- Prices are starting-from per person; final quote confirms inclusions, exclusions, GST/taxes and availability before payment.
-- Flights are excluded unless the final quote explicitly includes them.
+- Prices are starting-from per person on twin sharing; final quote confirms inclusions, exclusions, GST/taxes and availability before payment.
+- Flights and visa fees are excluded unless the final quote explicitly includes them.
 - Enquiries open in WhatsApp to +91 96000 89904.

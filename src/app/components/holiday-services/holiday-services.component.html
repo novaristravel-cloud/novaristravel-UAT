@@ -30,7 +30,7 @@
       <div class="grid">
         @for (service of services(); track service.title) {
           <article>
-            <img [src]="service.image" alt="" />
+            <img [src]="service.image" alt="" loading="lazy" decoding="async" width="1152" height="864" />
             <div class="card-copy">
               <span class="icon" aria-hidden="true">
                 @switch (service.icon) {
@@ -126,7 +126,7 @@
             }
           </ul>
         </div>
-        <a class="cta" routerLink="/packages">{{ cta() }}<span class="cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h13.5"></path><path d="M12.5 5.5 19 12l-6.5 6.5"></path></svg></span></a>
+        <a class="cta" routerLink="/packages" [queryParams]="{ type: tab() }">{{ cta() }}<span class="cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h13.5"></path><path d="M12.5 5.5 19 12l-6.5 6.5"></path></svg></span></a>
       </div>
     </div>
   </div>

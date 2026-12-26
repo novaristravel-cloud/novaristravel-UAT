@@ -62,9 +62,13 @@ export class PopularGetawaysComponent implements OnDestroy {
     requestAnimationFrame(() => {
       this.animate = true;
     });
-    this.timer = setInterval(() => {
-      if (!this.paused) this.next();
-    }, 3200);
+    const reduced = typeof window !== 'undefined'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      this.timer = setInterval(() => {
+        if (!this.paused && !document.hidden) this.next();
+      }, 3200);
+    }
   }
 
   ngOnDestroy(): void {

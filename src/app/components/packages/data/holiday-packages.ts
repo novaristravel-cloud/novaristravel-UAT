@@ -25,17 +25,19 @@ export interface HolidayPackage {
   tripLabel: string;
   plan: PackageDay[];
   region?: 'domestic' | 'international';
+  /** Only set when a genuine pre-discount price exists; never derive one. */
+  originalPrice?: number;
 }
 
 export const HOLIDAY_PACKAGES: HolidayPackage[] = [
   {
     id: 'kerala',
     title: 'Kerala Holiday',
-    places: 'Munnar • Thekkady • Alleppey',
+    places: 'Cochin • Alleppey • Munnar',
     nights: 4,
     days: 5,
     price: 13499,
-    image: '/assets/packages/kerala.jpg',
+    image: '/assets/dest-kerala.jpg',
     alt: 'Kerala backwaters houseboat',
     badge: 'Popular Choice',
     badgeTone: 'gold',
@@ -64,7 +66,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     nights: 5,
     days: 6,
     price: 15999,
-    image: '/assets/packages/kashmir.jpg',
+    image: '/assets/dest-kashmir.jpg',
     alt: 'Kashmir Dal Lake shikara',
     badge: 'Winter Special',
     badgeTone: 'blue',
@@ -239,7 +241,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     nights: 4,
     days: 5,
     price: 49999,
-    image: '/assets/packages/international/dubai.jpg',
+    image: '/assets/dest-dubai.jpg',
     alt: 'Dubai skyline with the Burj Khalifa',
     badge: 'Christmas & New Year',
     badgeTone: 'gold',
@@ -269,7 +271,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     nights: 4,
     days: 5,
     price: 39999,
-    image: '/assets/packages/international/thailand.jpg',
+    image: '/assets/destinations/thailand.jpg',
     alt: 'Thailand longtail boat on a tropical beach',
     badge: 'Christmas & New Year',
     badgeTone: 'gold',
@@ -299,7 +301,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     nights: 5,
     days: 6,
     price: 59999,
-    image: '/assets/packages/international/singapore.jpg',
+    image: '/assets/dest-singapore.jpg',
     alt: 'Singapore Marina Bay skyline',
     badge: 'Christmas & New Year',
     badgeTone: 'gold',
@@ -330,7 +332,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     nights: 4,
     days: 5,
     price: 49999,
-    image: '/assets/packages/international/bali.jpg',
+    image: '/assets/dest-bali.jpg',
     alt: 'Bali water temple at sunset',
     badge: 'Christmas & New Year',
     badgeTone: 'gold',
@@ -391,7 +393,7 @@ export const HOLIDAY_PACKAGES: HolidayPackage[] = [
     nights: 4,
     days: 5,
     price: 59999,
-    image: '/assets/packages/international/maldives.jpg',
+    image: '/assets/dest-maldives.jpg',
     alt: 'Maldives overwater villas',
     badge: 'Christmas & New Year',
     badgeTone: 'gold',
@@ -537,9 +539,3 @@ export function packageIdForDestination(name: string): string | undefined {
   return id && findHolidayPackage(id) ? id : undefined;
 }
 
-/** Offer price plus the struck-through original used on cards and package details. */
-export function packageOffer(price: number): { original: number; off: number } {
-  const original = Math.round(price / 0.83 / 100) * 100;
-  const off = original > 0 ? Math.round((1 - price / original) * 100) : 0;
-  return { original, off };
-}

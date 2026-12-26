@@ -2,7 +2,7 @@
   <div class="header-inner">
     <a routerLink="/" class="logo" data-purpose="site-logo" (click)="closeMenu()">
       <span class="logo-mark">
-        <img src="/assets/logo-mark.png" alt="Novaris Travel Logo" />
+        <img src="/assets/logo-mark.png" alt="Novaris Travel Logo" width="396" height="512" />
       </span>
       <span class="logo-text">
         <span class="logo-name">NOVARIS</span>
@@ -17,7 +17,7 @@
             <button
               type="button"
               class="nav-link has-caret"
-              [attr.aria-expanded]="destinationsOpen()"
+              [attr.aria-expanded]="destinationsOpen()" aria-haspopup="true"
               (click)="toggleDestinations()"
             >
               {{ link.label }}

@@ -8,7 +8,7 @@ import { FAQ_ITEMS } from './faq-data';
   imports: [RouterLink],
   template: `
     <section class="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Frequently Asked Questions</h2>
+      @if (embedded) { <h2 id="faq-title">Frequently Asked Questions</h2> } @else { <h1 id="faq-title">Frequently Asked Questions</h1> }
       <p class="lead">
         Direct answers about booking, inclusions, payment and cancellation with Novaris Travel, Kilpauk, Chennai.
         Still unsure? Call or WhatsApp <a href="tel:+919600089904">+91 96000 89904</a> (Mon–Sat, 10am–7pm IST).
@@ -34,10 +34,10 @@ import { FAQ_ITEMS } from './faq-data';
   `,
   styles: [`
     .faq { max-width: 56rem; margin-inline: auto; padding: 3rem 1rem 4rem; }
-    .faq h2 { font-family: "Playfair Display", Georgia, serif; color: #3e0b12; }
+    .faq h1, .faq h2 { font-family: "Playfair Display", Georgia, serif; color: #3e0b12; }
     .lead { color: #5b4a42; line-height: 1.6; }
     details { border: 1px solid #eadfce; border-radius: 0.9rem; padding: 0.9rem 1.1rem; margin: 0.6rem 0; background: #fffdf9; }
-    summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 700; cursor: pointer; color: #3e0b12; list-style: none; }
+    summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 700; cursor: pointer; color: #3e0b12; list-style: none; }
     summary::-webkit-details-marker { display: none; }
     summary::marker { content: ""; }
     .toggle { display: grid; flex: 0 0 auto; width: 2.1rem; height: 2.1rem; place-items: center; border: 1px solid rgba(232, 197, 106, 0.65); border-radius: 999px; background: linear-gradient(145deg, #4a0e12 0%, #2b1215 100%); color: #f6dd9d; box-shadow: inset 0 1px 0 rgba(246, 221, 157, 0.25), 0 6px 12px rgba(43, 18, 21, 0.2); transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease; }

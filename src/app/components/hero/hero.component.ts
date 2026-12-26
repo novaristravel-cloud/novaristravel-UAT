@@ -1,16 +1,13 @@
-import { Component, HostListener, Input, OnInit, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, HostListener, Input, OnInit, effect, inject, signal, untracked } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { TravelApiService } from '../../core/services/travel-api.service';
+import { Router } from '@angular/router';
 import { packageIdForDestination } from '../packages/data/holiday-packages';
 import { PackageScopeService } from '../packages/data/package-scope.service';
-import { HERO_MEDIA } from '../../shared/data';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
 })
@@ -19,26 +16,12 @@ export class HeroComponent implements OnInit {
   @Input() embedded = false;
 
   private readonly fb = inject(FormBuilder);
-  private readonly travelApi = inject(TravelApiService);
   private readonly packageScope = inject(PackageScopeService);
   private readonly router = inject(Router);
 
   readonly searchMessage = signal<string | null>(null);
   readonly skyTheme = signal<'sunny' | 'rain' | 'sunset' | 'night'>(this.themeForHour(new Date().getHours()));
   private skyManual = false;
-  readonly skyOptions = [
-    { id: 'sunny', label: 'Sunny' },
-    { id: 'rain', label: 'Rain' },
-    { id: 'sunset', label: 'Sunset' },
-    { id: 'night', label: 'Night' },
-  ] as const;
-  readonly cloudWords = [
-    { name: 'Kerala', id: 'kerala', cls: 'cw-1' },
-    { name: 'Maldives', id: 'maldives', cls: 'cw-2' },
-    { name: 'Dubai', id: 'dubai', cls: 'cw-3' },
-    { name: 'Bali', id: 'bali', cls: 'cw-4' },
-    { name: 'Thailand', id: 'thailand', cls: 'cw-5' },
-  ] as const;
   readonly rainDrops = Array.from({ length: 48 }, (_, i) => ({
     left: (i * 37) % 100,
     delay: ((i * 53) % 90) / 100,
@@ -56,11 +39,6 @@ export class HeroComponent implements OnInit {
     return 'night';
   }
 
-  setSkyTheme(theme: 'sunny' | 'rain' | 'sunset' | 'night'): void {
-    this.skyManual = true;
-    this.skyTheme.set(theme);
-  }
-
   /** Live Chennai weather in the background; never blocks render, fails silently. */
   private loadLiveWeather(): void {
     if (this.embedded || typeof fetch === 'undefined') return;
@@ -75,8 +53,6 @@ export class HeroComponent implements OnInit {
       })
       .catch(() => undefined);
   }
-
-  readonly heroMedia = toSignal(this.travelApi.getHeroMedia(), { initialValue: HERO_MEDIA });
 
   readonly services = [
     { label: 'Flight\nTickets', icon: 'flight' },
@@ -142,17 +118,43 @@ export class HeroComponent implements OnInit {
   readonly destinationQuery = signal('');
   readonly travellerQuery = signal('');
   readonly partyCount = signal(0);
-  readonly viewYear = signal(2026);
-  readonly viewMonth = signal(11);
+  readonly viewYear = signal(new Date().getFullYear());
+  readonly viewMonth = signal(new Date().getMonth());
   private rangeStart: string | null = null;
 
   readonly searchForm = this.fb.nonNullable.group({
     packageType: 'Domestic',
     destination: '',
-    dateFrom: '2026-12-20',
-    dateTo: '2027-01-10',
+    dateFrom: this.isoOffset(0),
+    dateTo: this.isoOffset(7),
     travellers: 'Couple (2 Adults)',
   });
+
+  constructor() {
+    // Embedded hero (packages page) follows the shared scope: a region switch
+    // from the catalog hint or a ?type= link must not be reset on mount.
+    effect(() => {
+      const region = this.packageScope.region();
+      if (!this.embedded) return;
+      untracked(() => {
+        if (this.searchForm.controls.packageType.value !== region) {
+          this.searchForm.controls.packageType.setValue(region);
+          const current = this.searchForm.controls.destination.value;
+          if (current && !this.destinations.includes(current)) {
+            this.searchForm.controls.destination.setValue('');
+          }
+        }
+      });
+    });
+  }
+
+  private isoOffset(days: number): string {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+  }
 
   get destinations(): readonly string[] {
     return this.searchForm.controls.packageType.value === 'International'
@@ -221,12 +223,22 @@ export class HeroComponent implements OnInit {
       this.searchForm.controls.dateTo.setValue(this.searchForm.controls.dateFrom.value);
     }
     if (this.embedded) {
-      const type = this.searchForm.controls.packageType.value;
-      this.packageScope.region.set(type === 'International' ? 'International' : 'Domestic');
+      const region = this.packageScope.region();
+      this.searchForm.controls.packageType.setValue(region);
+      const ctx = this.packageScope.searchContext();
+      if (ctx) {
+        if (ctx.from) this.searchForm.controls.dateFrom.setValue(ctx.from);
+        if (ctx.to) this.searchForm.controls.dateTo.setValue(ctx.to);
+        if (ctx.destination && this.destinations.includes(ctx.destination)) {
+          this.searchForm.controls.destination.setValue(ctx.destination);
+        }
+        if (ctx.travellers) this.applyTravellerLabel(ctx.travellers);
+      }
     }
   }
 
   setPackageType(type: 'Domestic' | 'International'): void {
+    this.searchMessage.set(null);
     this.searchForm.controls.packageType.setValue(type);
     this.destinationQuery.set('');
     const current = this.searchForm.controls.destination.value;
@@ -246,7 +258,7 @@ export class HeroComponent implements OnInit {
 
   get canShowPreviousMonth(): boolean {
     const today = new Date();
-    return this.viewYear() > today.getFullYear() || this.viewMonth() > today.getMonth();
+    return this.viewYear() * 12 + this.viewMonth() > today.getFullYear() * 12 + today.getMonth();
   }
 
   get calendarCells(): { iso: string; day: number; inMonth: boolean; past: boolean }[] {
@@ -312,8 +324,11 @@ export class HeroComponent implements OnInit {
       return;
     }
     event.preventDefault();
-    if (this.filteredDestinations.length === 1) {
-      this.chooseDestination(event, this.filteredDestinations[0]);
+    const best = this.bestDestinationMatch(this.destinationQuery());
+    if (best) {
+      this.chooseDestination(event, best.place);
+    } else if (this.destinationQuery().trim()) {
+      this.searchMessage.set(`No destination matches "${this.destinationQuery().trim()}". Pick one from the list.`);
     }
   }
 
@@ -433,21 +448,89 @@ export class HeroComponent implements OnInit {
   }
 
   openService(icon: string): void {
-    if (icon === 'holiday' || icon === 'honeymoon') {
-      void this.router.navigate(['/packages']);
+    const type = this.searchForm.controls.packageType.value;
+    if (icon === 'holiday') {
+      void this.router.navigate(['/packages'], { queryParams: { type } });
+    } else if (icon === 'honeymoon') {
+      void this.router.navigate(['/packages'], { queryParams: { type, trip: 'honeymoon' } });
     } else {
-      void this.router.navigate(['/contact'], { fragment: 'enquiry-form' });
+      const service: Record<string, string> = {
+        flight: 'flight-tickets',
+        hotel: 'hotel-bookings',
+        visa: 'visa-assistance',
+        corporate: 'corporate-travel',
+      };
+      void this.router.navigate(['/contact'], {
+        queryParams: { service: service[icon] ?? icon },
+        fragment: 'enquiry-form',
+      });
     }
   }
 
+  /** Best typed-destination match across both regions (exact > prefix > contains > token). */
+  private bestDestinationMatch(query: string): { place: string; type: 'Domestic' | 'International' } | null {
+    const term = query.trim().toLowerCase();
+    if (!term) return null;
+    const pools: { place: string; type: 'Domestic' | 'International' }[] = [
+      ...this.domesticDestinations.map((place) => ({ place, type: 'Domestic' as const })),
+      ...this.internationalDestinations.map((place) => ({ place, type: 'International' as const })),
+    ];
+    const score = (place: string): number => {
+      const name = place.toLowerCase();
+      if (name === term) return 4;
+      if (name.startsWith(term)) return 3;
+      if (name.includes(term)) return 2;
+      const tokens = term.split(/\s+/).filter(Boolean);
+      return tokens.every((t) => name.includes(t)) ? 1 : 0;
+    };
+    const ranked = pools
+      .map((entry) => ({ ...entry, score: score(entry.place) }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score || a.place.length - b.place.length);
+    return ranked[0] ?? null;
+  }
+
+  private applyTravellerLabel(label: string): void {
+    const option = this.travellerOptions.find((o) => label.startsWith(o.label));
+    if (!option) return;
+    this.searchForm.controls.travellers.setValue(option.label);
+    const count = label.match(/\((\d+)\)/);
+    this.partyCount.set(count ? Number(count[1]) : 0);
+  }
+
   onSearch(): void {
+    this.searchMessage.set(null);
+    // Commit a typed-but-not-picked destination to its best match, or explain.
+    const typed = this.destinationQuery().trim();
+    if (typed && typed !== this.searchForm.controls.destination.value) {
+      const best = this.bestDestinationMatch(typed);
+      if (!best) {
+        this.searchMessage.set(`No destination matches "${typed}". Pick one from the list or clear the search.`);
+        this.openMenu.set('destination');
+        return;
+      }
+      if (best.type !== this.searchForm.controls.packageType.value) {
+        this.setPackageType(best.type);
+      }
+      this.searchForm.controls.destination.setValue(best.place);
+      this.destinationQuery.set('');
+    }
     const value = this.searchForm.getRawValue();
     const queryParams = {
       type: value.packageType,
+      destination: value.destination || undefined,
       from: value.dateFrom,
       to: value.dateTo,
       travellers: this.travellerDisplay,
     };
+    this.packageScope.region.set(value.packageType === 'International' ? 'International' : 'Domestic');
+    this.packageScope.searchContext.set({
+      type: value.packageType,
+      from: value.dateFrom,
+      to: value.dateTo,
+      travellers: this.travellerDisplay,
+      destination: value.destination,
+    });
     const id = packageIdForDestination(value.destination);
     void this.router.navigate(id ? ['/packages', id] : ['/packages'], { queryParams });
   }

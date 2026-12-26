@@ -1,0 +1,11 @@
+# Hashed Angular bundles can be cached forever; images keep a shorter TTL
+# because their filenames are not hashed.
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=604800
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

@@ -109,3 +109,56 @@
 .hero-bg-zoom {
   animation: soft-zoom 12s ease-out both;
 }
+
+
+/* --- Professional-fix a11y batch (global) --- */
+:focus-visible {
+  outline: 3px solid #8a6d2f;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  min-height: 44px;
+  background: #4a0e12;
+  color: #fff6d4;
+  font-weight: 700;
+  border-radius: 0 0 12px 12px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus-visible { top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .skip-link { transition: none; }
+}
+/* Minimum 44px tap targets for interactive controls */
+.pill, .filters-btn, .sort select, .details, .enquire, .tabs button,
+.plan-tab, .service-chip, .menu-options button, .calendar-grid button,
+.calendar-head button, .count button, .stepper button, .stepper-field button,
+.day-bar, .journey-actions button, .brief-head button, .more, .cta,
+.nav-link, .mobile-parent, .mobile-child, .mobile-all, .mega a,
+footer a, .getaway a, summary, .reach-btn, .choice, .menu-trigger,
+.dates-trigger, .search-btn, .book, .wa, .send, .addon, .fav, .wish, .go,
+.carousel .nav, .to-top, .float-dock a, .whatsapp-btn, .enquire-btn, .menu-toggle {
+  min-height: 44px !important;
+}
+.wish, .fav, .go, .carousel .nav, .menu-toggle, .whatsapp-btn,
+.count button, .stepper button, .stepper-field button, .calendar-head button {
+  min-width: 44px !important;
+}
+footer a, .mega a, .mobile-child { display: inline-flex; align-items: center; }
+summary { display: flex; align-items: center; }
+/* Prevent iOS zoom on focus */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+/* Darker placeholders for contrast */
+::placeholder { color: #6f6259 !important; opacity: 1; }
+/* Field errors (contact + booking modal) */
+.field-error { display: block; margin-top: 0.35rem; color: #b00020; font-size: 0.9rem; font-weight: 600; }
+.field-error a { color: #7a0c1a; text-decoration: underline; }
+.sent-note { color: #14532d; font-weight: 600; }
