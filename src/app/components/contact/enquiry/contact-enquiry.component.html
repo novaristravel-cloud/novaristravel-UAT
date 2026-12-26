@@ -204,7 +204,7 @@
         <label class="field" [class.is-invalid]="invalid('departureCity')">
           <span class="field-label">Departure City</span>
           <span class="control">
-            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2.5 19h19M6 16l1.5-5L4 8.5V7l6.5 2L14 4.5c.7-1 2-1.2 2.7-.5.7.7.5 2-.5 2.7L13 10l2 6.5-1.5.5-2-3.5L9 15.5V16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
             <input type="text" formControlName="departureCity" placeholder="Enter departure city" />
           </span>
         </label>
@@ -212,7 +212,7 @@
         <div class="field menu-field" [class.is-open]="openMenu() === 'travellers'" [class.is-invalid]="invalid('travellers')">
           <span class="field-label">Number of Travellers</span>
           <span class="control">
-            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
             <button type="button" class="menu-trigger" [class.is-placeholder]="!form.controls.travellers.value" (click)="toggleMenu($event, 'travellers')" [attr.aria-expanded]="openMenu() === 'travellers'" aria-haspopup="listbox">
               <span>{{ travellerDisplay || 'Select travellers' }}</span>
               <svg class="menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
@@ -255,9 +255,9 @@
           <label class="field">
             <span class="field-label">{{ form.controls.travellers.value === 'Family' ? 'Number of family members' : form.controls.travellers.value === 'Friends' ? 'Number of friends' : 'Number of persons' }}</span>
             <span class="control stepper-field">
-              <button type="button" (click)="changeParty(-1)" aria-label="Decrease">−</button>
+              <button type="button" (click)="changeParty(-1)" [attr.aria-label]="'Decrease number of ' + (form.controls.travellers.value === 'Family' ? 'family members' : form.controls.travellers.value === 'Friends' ? 'friends' : 'persons')">−</button>
               <span>{{ form.controls.partySize.value }}</span>
-              <button type="button" (click)="changeParty(1)" aria-label="Increase">+</button>
+              <button type="button" (click)="changeParty(1)" [attr.aria-label]="'Increase number of ' + (form.controls.travellers.value === 'Family' ? 'family members' : form.controls.travellers.value === 'Friends' ? 'friends' : 'persons')">+</button>
             </span>
           </label>
         }
@@ -265,7 +265,7 @@
         <label class="field span-2">
           <span class="field-label">Budget per Person <span class="optional">(Optional)</span></span>
           <span class="control">
-            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12M6 8h12M6 13h3M6 13c6.7 0 6.7-10 0-10M6 13l8.5 8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
             <input type="text" formControlName="budget" placeholder="e.g., ₹50,000 - ₹1,00,000" />
           </span>
         </label>
@@ -273,7 +273,7 @@
         <label class="field span-2">
           <span class="field-label">Message <span class="optional">(Optional)</span></span>
           <span class="control textarea">
-            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
             <textarea formControlName="message" rows="3" placeholder="Tell us about your plan, preferences or any special request..."></textarea>
           </span>
         </label>

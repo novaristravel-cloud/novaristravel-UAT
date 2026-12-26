@@ -83,12 +83,12 @@
         class="menu-toggle"
         (click)="toggleMenu()"
         [attr.aria-expanded]="menuOpen()"
-        aria-label="Toggle navigation"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
       >
         @if (menuOpen()) {
-          <svg lucideX [size]="18"></svg>
+          <svg lucideX [size]="18" aria-hidden="true"></svg>
         } @else {
-          <svg lucideMenu [size]="18"></svg>
+          <svg lucideMenu [size]="18" aria-hidden="true"></svg>
         }
       </button>
     </div>
@@ -99,9 +99,9 @@
       <nav class="mobile-nav-inner">
         @for (link of links; track link.label) {
           @if (link.dropdown) {
-            <button type="button" class="mobile-parent" [class.is-open]="destinationsOpen()" (click)="toggleDestinations()">
+            <button type="button" class="mobile-parent" [class.is-open]="destinationsOpen()" [attr.aria-expanded]="destinationsOpen()" (click)="toggleDestinations()">
               {{ link.label }}
-              <svg lucideChevronDown [size]="14"></svg>
+              <svg lucideChevronDown [size]="14" aria-hidden="true"></svg>
             </button>
             @if (destinationsOpen()) {
               <div class="mobile-dest">

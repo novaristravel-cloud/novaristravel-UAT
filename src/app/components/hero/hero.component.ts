@@ -27,10 +27,10 @@ export class HeroComponent implements OnInit {
   readonly skyTheme = signal<'sunny' | 'rain' | 'sunset' | 'night'>(this.themeForHour(new Date().getHours()));
   private skyManual = false;
   readonly skyOptions = [
-    { id: 'sunny', label: 'Sunny', icon: '☀' },
-    { id: 'rain', label: 'Rain', icon: '🌧' },
-    { id: 'sunset', label: 'Sunset', icon: '🌇' },
-    { id: 'night', label: 'Night', icon: '🌙' },
+    { id: 'sunny', label: 'Sunny' },
+    { id: 'rain', label: 'Rain' },
+    { id: 'sunset', label: 'Sunset' },
+    { id: 'night', label: 'Night' },
   ] as const;
   readonly cloudWords = [
     { name: 'Kerala', id: 'kerala', cls: 'cw-1' },

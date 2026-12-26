@@ -12,9 +12,9 @@ import { HeroComponent } from '../../hero/hero.component';
 export class PackagesBannerComponent {
   readonly scope = inject(PackageScopeService);
   readonly features = [
-    { label: 'Scenic Escapes', icon: 'photo' },
-    { label: 'Nature & Culture', icon: 'globe' },
-    { label: 'Curated Itineraries', icon: 'calendar' },
+    { label: 'Scenic Escapes', icon: 'mountain' },
+    { label: 'Nature & Culture', icon: 'leaf' },
+    { label: 'Curated Itineraries', icon: 'route' },
     { label: 'Hassle-free Travel', icon: 'shield' },
   ] as const;
 }

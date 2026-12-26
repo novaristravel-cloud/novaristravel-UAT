@@ -1,22 +1,22 @@
 import { Component } from '@angular/core';
 import {
-  LucideCircleDollarSign,
+  LucideBadgeIndianRupee,
   LucidePhone,
   LucideShieldCheck,
-  LucideTag,
+  LucideRoute,
 } from '@lucide/angular';
 
 @Component({
   selector: 'app-travel-highlights',
   standalone: true,
-  imports: [LucideTag, LucidePhone, LucideShieldCheck, LucideCircleDollarSign],
+  imports: [LucideRoute, LucidePhone, LucideShieldCheck, LucideBadgeIndianRupee],
   templateUrl: './travel-highlights.component.html',
   styleUrl: './travel-highlights.component.scss',
 })
 export class TravelHighlightsComponent {
   readonly items = [
     {
-      icon: 'tag',
+      icon: 'route',
       title: 'Personalised Itineraries',
       text: 'Trips designed around you',
     },

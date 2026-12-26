@@ -18,12 +18,12 @@ export class PackagesCatalogComponent {
 
   readonly tripTypes = [
     { id: 'all', label: 'All' },
-    { id: 'honeymoon', label: 'Honeymoon ♡' },
-    { id: 'family', label: 'Family 👨‍👩‍👧' },
-    { id: 'adventure', label: 'Adventure ⛰' },
-    { id: 'budget', label: 'Budget 💰' },
+    { id: 'honeymoon', label: 'Honeymoon' },
+    { id: 'family', label: 'Family' },
+    { id: 'adventure', label: 'Adventure' },
+    { id: 'budget', label: 'Budget' },
     { id: 'group', label: 'Group Tours' },
-    { id: 'pilgrimage', label: 'Pilgrimage 🏛' },
+    { id: 'pilgrimage', label: 'Pilgrimage' },
   ];
 
   readonly packages: HolidayPackage[] = HOLIDAY_PACKAGES;

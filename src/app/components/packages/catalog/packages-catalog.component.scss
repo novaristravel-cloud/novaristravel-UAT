@@ -205,7 +205,7 @@
 
   &.is-saved {
     background: #fff;
-    color: #b91c1c;
+    color: #7a2434;
 
     svg {
       fill: currentColor;
@@ -249,7 +249,7 @@ h3 {
     width: 1.05rem;
     height: 1.05rem;
     flex-shrink: 0;
-    color: #b91c1c;
+    color: #7a2434;
   }
 }
 
@@ -445,3 +445,7 @@ h3 {
 }
 
 .pkg-search{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem}.pkg-search input{padding:.55rem .8rem;border:1px solid #d8c9a3;border-radius:999px;min-width:12rem}.result-count{margin:.5rem 0;font-weight:600}
+
+/* icon audit: gold theme chip icons */
+.pill{display:inline-flex;align-items:center;gap:.4rem}.pill-icon{display:inline-flex;color:#b45309}.pill.is-active .pill-icon{color:#f6dd9d}.pill-icon svg{width:1rem;height:1rem}
+.badge::before{content:'';display:inline-block;width:.45rem;height:.45rem;margin-right:.35rem;border-radius:999px;background:#e8c56a;vertical-align:1px}
